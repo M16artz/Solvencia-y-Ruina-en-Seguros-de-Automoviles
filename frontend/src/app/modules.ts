@@ -1,0 +1,58 @@
+export const modules = [
+  {
+    path: '/',
+    name: 'System overview',
+    short: 'Sistema',
+    title: 'Solvencia y riesgo de ruina',
+    subtitle: 'Laboratorio interactivo de simulación actuarial.',
+  },
+  {
+    path: '/random-engine',
+    name: 'Random engine',
+    short: 'Aleatoriedad',
+    title: 'El origen del azar',
+    subtitle: 'Una semilla. Una recurrencia. Un experimento reproducible.',
+  },
+  {
+    path: '/probability-models',
+    name: 'Probability models',
+    short: 'Distribuciones',
+    title: 'Dar forma al azar',
+    subtitle: 'De uniformes a tiempos entre siniestros y montos de reclamación.',
+  },
+  {
+    path: '/actuarial-model',
+    name: 'Actuarial model',
+    short: 'Modelo',
+    title: 'La ecuación del riesgo',
+    subtitle: 'Capital, primas y reclamaciones en el modelo Cramér–Lundberg.',
+  },
+  {
+    path: '/simulation-engine',
+    name: 'Simulation engine',
+    short: 'Simulación',
+    title: 'Una reserva en movimiento',
+    subtitle: 'Observa cada siniestro. Sigue la reserva. Identifica la primera ruina.',
+  },
+  {
+    path: '/monte-carlo',
+    name: 'Monte Carlo',
+    short: 'Monte Carlo',
+    title: 'De una trayectoria a la evidencia',
+    subtitle: 'Repetir el experimento permite estimar el riesgo y su incertidumbre.',
+  },
+  {
+    path: '/risk-analysis',
+    name: 'Risk analysis',
+    short: 'Riesgo',
+    title: '¿Cuánto capital es suficiente?',
+    subtitle: 'Compara escenarios realmente evaluados y sus intervalos de confianza.',
+  },
+  {
+    path: '/scientific-validation',
+    name: 'Scientific validation',
+    short: 'Validación',
+    title: 'Poner el método a prueba',
+    subtitle: 'Contrastes, momentos y límites de la evidencia estadística.',
+  },
+];
