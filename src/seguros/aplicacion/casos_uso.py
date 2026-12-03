@@ -36,7 +36,7 @@ def validar_distribuciones(c,salida):
 def ejecutar(c,salida,barrer=None):
     if barrer is None:
         from seguros.experimentacion.barrido import barrer_capital as barrer
-    salida=Path(salida); resultado=barrer(escenarios(c))
+    salida=Path(salida); resultado=barrer(escenarios(c),nivel_confianza=c["nivel_confianza"],umbral_ruina=c["umbral_ruina"])
     guardar_json(salida/"tablas/barrido.json",dict(metadatos=metadatos(c),resultado=resultado))
     guardar_csv(salida/"tablas/barrido.csv",resultado.resultados)
     graficas.riesgo(resultado.resultados,salida/"graficas/riesgo.png",c["umbral_ruina"])
