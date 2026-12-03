@@ -1,0 +1,3755 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ACTUARIA LAB",
+    "description": "Laboratorio local. Resultados didácticos y archivos científicos trazables. Las capacidades pendientes responden 501/503.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "Sistema"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Salud"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/system": {
+      "get": {
+        "tags": [
+          "Sistema"
+        ],
+        "summary": "System",
+        "operationId": "system_api_v1_system_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sistema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/config/dev": {
+      "get": {
+        "tags": [
+          "Sistema"
+        ],
+        "summary": "Config Dev",
+        "operationId": "config_dev_api_v1_config_dev_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Configuracion"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/config/official": {
+      "get": {
+        "tags": [
+          "Sistema"
+        ],
+        "summary": "Config Oficial",
+        "operationId": "config_oficial_api_v1_config_official_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Configuracion"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/random/sequence": {
+      "post": {
+        "tags": [
+          "Aleatoriedad"
+        ],
+        "summary": "Sequence",
+        "operationId": "sequence_api_v1_random_sequence_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecuenciaSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Secuencia_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/random/validate": {
+      "post": {
+        "tags": [
+          "Validación"
+        ],
+        "summary": "Validate",
+        "operationId": "validate_api_v1_random_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidacionSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_list_ResultadoPrueba__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/validation": {
+      "get": {
+        "tags": [
+          "Validación"
+        ],
+        "summary": "Validation",
+        "operationId": "validation_api_v1_validation_get",
+        "parameters": [
+          {
+            "name": "modo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "dev",
+                "official"
+              ],
+              "type": "string",
+              "default": "dev",
+              "title": "Modo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_list_ResultadoPrueba__"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/distributions/exponential/trace": {
+      "post": {
+        "tags": [
+          "Distribuciones"
+        ],
+        "summary": "Exponential",
+        "operationId": "exponential_api_v1_distributions_exponential_trace_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DistribucionSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Distribucion_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/distributions/exponential": {
+      "post": {
+        "tags": [
+          "Distribuciones"
+        ],
+        "summary": "Exponential",
+        "operationId": "exponential_api_v1_distributions_exponential_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DistribucionSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Distribucion_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/distributions/gamma": {
+      "post": {
+        "tags": [
+          "Distribuciones"
+        ],
+        "summary": "Gamma",
+        "operationId": "gamma_api_v1_distributions_gamma_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DistribucionSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Distribucion_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/distributions/gamma/trace": {
+      "post": {
+        "tags": [
+          "Distribuciones"
+        ],
+        "summary": "Gamma Trace",
+        "description": "501 mientras no exista instrumentación autorizada del contrato Gamma.",
+        "operationId": "gamma_trace_api_v1_distributions_gamma_trace_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DistribucionSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Distribucion_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/actuarial/policies": {
+      "post": {
+        "tags": [
+          "Actuarial"
+        ],
+        "summary": "Actuarial",
+        "operationId": "actuarial_api_v1_actuarial_policies_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActuarialSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Actuarial_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/actuarial/evaluate": {
+      "post": {
+        "tags": [
+          "Actuarial"
+        ],
+        "summary": "Actuarial",
+        "operationId": "actuarial_api_v1_actuarial_evaluate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActuarialSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Actuarial_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulation/trajectory": {
+      "post": {
+        "tags": [
+          "Simulación"
+        ],
+        "summary": "Trajectory",
+        "operationId": "trajectory_api_v1_simulation_trajectory_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrayectoriaSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Trayectorias_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/simulation/compare": {
+      "post": {
+        "tags": [
+          "Simulación"
+        ],
+        "summary": "Compare",
+        "operationId": "compare_api_v1_simulation_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrayectoriaSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Trayectorias_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/monte-carlo/run": {
+      "post": {
+        "tags": [
+          "Experimentos"
+        ],
+        "summary": "Run",
+        "operationId": "run_api_v1_monte_carlo_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MonteCarloSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Experimento_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/experiments": {
+      "get": {
+        "tags": [
+          "Experimentos"
+        ],
+        "summary": "Experiments",
+        "operationId": "experiments_api_v1_experiments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ResumenExperimento"
+                  },
+                  "type": "array",
+                  "title": "Response Experiments Api V1 Experiments Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/experiments/{identificador}": {
+      "get": {
+        "tags": [
+          "Experimentos"
+        ],
+        "summary": "Experiment",
+        "operationId": "experiment_api_v1_experiments__identificador__get",
+        "parameters": [
+          {
+            "name": "identificador",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identificador"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Experimento_"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/experiments/{identificador}/convergence": {
+      "get": {
+        "tags": [
+          "Experimentos"
+        ],
+        "summary": "Convergence",
+        "operationId": "convergence_api_v1_experiments__identificador__convergence_get",
+        "parameters": [
+          {
+            "name": "identificador",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Identificador"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_list_PuntoConvergencia__"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "501": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Not Implemented"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/v1/results/official": {
+      "get": {
+        "tags": [
+          "Resultados"
+        ],
+        "summary": "Official",
+        "operationId": "official_api_v1_results_official_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_Experimento_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Actuarial": {
+        "properties": {
+          "prima_pura": {
+            "type": "number",
+            "title": "Prima Pura"
+          },
+          "tasa_fija": {
+            "type": "number",
+            "title": "Tasa Fija"
+          },
+          "tasa_variable": {
+            "type": "number",
+            "title": "Tasa Variable"
+          },
+          "recargo_fijo": {
+            "type": "number",
+            "title": "Recargo Fijo"
+          },
+          "reservas": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Reservas"
+          },
+          "tasas_fijas": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Tasas Fijas"
+          },
+          "tasas_variables": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Tasas Variables"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "prima_pura",
+          "tasa_fija",
+          "tasa_variable",
+          "recargo_fijo",
+          "reservas",
+          "tasas_fijas",
+          "tasas_variables"
+        ],
+        "title": "Actuarial"
+      },
+      "ActuarialSolicitud": {
+        "properties": {
+          "capital": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Capital",
+            "default": 50000
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ActuarialSolicitud"
+      },
+      "Barrido": {
+        "properties": {
+          "resultados": {
+            "items": {
+              "$ref": "#/components/schemas/ResultadoExperimento"
+            },
+            "type": "array",
+            "title": "Resultados"
+          },
+          "capitales_optimos": {
+            "$ref": "#/components/schemas/CapitalesOptimos"
+          },
+          "comparacion": {
+            "$ref": "#/components/schemas/Comparacion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resultados",
+          "capitales_optimos",
+          "comparacion"
+        ],
+        "title": "Barrido"
+      },
+      "Capacidad": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "disponible",
+              "pendiente",
+              "no_disponible"
+            ],
+            "title": "Estado"
+          },
+          "detalle": {
+            "type": "string",
+            "title": "Detalle"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nombre",
+          "estado",
+          "detalle"
+        ],
+        "title": "Capacidad"
+      },
+      "CapitalesOptimos": {
+        "properties": {
+          "umbral_ruina": {
+            "type": "number",
+            "title": "Umbral Ruina"
+          },
+          "por_politica": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Por Politica"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "umbral_ruina",
+          "por_politica"
+        ],
+        "title": "CapitalesOptimos"
+      },
+      "Comparacion": {
+        "properties": {
+          "nivel_confianza": {
+            "type": "number",
+            "title": "Nivel Confianza"
+          },
+          "emparejamiento": {
+            "type": "string",
+            "title": "Emparejamiento"
+          },
+          "presupuesto": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Presupuesto"
+          },
+          "por_politica": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Por Politica"
+          },
+          "diferencias_emparejadas": {
+            "items": {
+              "$ref": "#/components/schemas/DiferenciaEmparejada"
+            },
+            "type": "array",
+            "title": "Diferencias Emparejadas"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nivel_confianza",
+          "emparejamiento",
+          "presupuesto",
+          "por_politica",
+          "diferencias_emparejadas"
+        ],
+        "title": "Comparacion"
+      },
+      "Configuracion": {
+        "properties": {
+          "horizonte_anios": {
+            "type": "number",
+            "title": "Horizonte Anios"
+          },
+          "replicas": {
+            "type": "integer",
+            "title": "Replicas"
+          },
+          "umbral_ruina": {
+            "type": "number",
+            "title": "Umbral Ruina"
+          },
+          "nivel_confianza": {
+            "type": "number",
+            "title": "Nivel Confianza"
+          },
+          "alfa": {
+            "type": "number",
+            "title": "Alfa"
+          },
+          "alfa_complementaria": {
+            "type": "number",
+            "title": "Alfa Complementaria"
+          },
+          "muestra_validacion": {
+            "type": "integer",
+            "title": "Muestra Validacion"
+          },
+          "clases_chi": {
+            "type": "integer",
+            "title": "Clases Chi"
+          },
+          "semilla_base": {
+            "type": "integer",
+            "title": "Semilla Base"
+          },
+          "multiplicador": {
+            "type": "integer",
+            "title": "Multiplicador"
+          },
+          "modulo": {
+            "type": "integer",
+            "title": "Modulo"
+          },
+          "tasa_siniestros": {
+            "type": "number",
+            "title": "Tasa Siniestros"
+          },
+          "gamma_forma": {
+            "type": "number",
+            "title": "Gamma Forma"
+          },
+          "gamma_escala": {
+            "type": "number",
+            "title": "Gamma Escala"
+          },
+          "tasa_fija": {
+            "type": "number",
+            "title": "Tasa Fija"
+          },
+          "coeficiente_a": {
+            "type": "number",
+            "title": "Coeficiente A"
+          },
+          "exponente_b": {
+            "type": "number",
+            "title": "Exponente B"
+          },
+          "capitales": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Capitales"
+          },
+          "continuar_posruina": {
+            "type": "boolean",
+            "title": "Continuar Posruina"
+          },
+          "uniformes_por_replica": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uniformes Por Replica"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "horizonte_anios",
+          "replicas",
+          "umbral_ruina",
+          "nivel_confianza",
+          "alfa",
+          "alfa_complementaria",
+          "muestra_validacion",
+          "clases_chi",
+          "semilla_base",
+          "multiplicador",
+          "modulo",
+          "tasa_siniestros",
+          "gamma_forma",
+          "gamma_escala",
+          "tasa_fija",
+          "coeficiente_a",
+          "exponente_b",
+          "capitales",
+          "continuar_posruina"
+        ],
+        "title": "Configuracion"
+      },
+      "DiferenciaEmparejada": {
+        "properties": {
+          "capital_inicial": {
+            "type": "number",
+            "title": "Capital Inicial"
+          },
+          "politica_a": {
+            "type": "string",
+            "title": "Politica A"
+          },
+          "politica_b": {
+            "type": "string",
+            "title": "Politica B"
+          },
+          "diferencia": {
+            "type": "number",
+            "title": "Diferencia"
+          },
+          "error_estandar": {
+            "type": "number",
+            "title": "Error Estandar"
+          },
+          "ic_inferior": {
+            "type": "number",
+            "title": "Ic Inferior"
+          },
+          "ic_superior": {
+            "type": "number",
+            "title": "Ic Superior"
+          },
+          "significativa": {
+            "type": "boolean",
+            "title": "Significativa"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "capital_inicial",
+          "politica_a",
+          "politica_b",
+          "diferencia",
+          "error_estandar",
+          "ic_inferior",
+          "ic_superior",
+          "significativa"
+        ],
+        "title": "DiferenciaEmparejada"
+      },
+      "Distribucion": {
+        "properties": {
+          "n": {
+            "type": "integer",
+            "title": "N"
+          },
+          "muestra": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Muestra"
+          },
+          "x": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "X"
+          },
+          "densidad": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Densidad"
+          },
+          "media_muestral": {
+            "type": "number",
+            "title": "Media Muestral"
+          },
+          "media_teorica": {
+            "type": "number",
+            "title": "Media Teorica"
+          },
+          "error_estandar_media": {
+            "type": "number",
+            "title": "Error Estandar Media"
+          },
+          "error_relativo_media": {
+            "type": "number",
+            "title": "Error Relativo Media"
+          },
+          "varianza_muestral": {
+            "type": "number",
+            "title": "Varianza Muestral"
+          },
+          "varianza_teorica": {
+            "type": "number",
+            "title": "Varianza Teorica"
+          },
+          "error_relativo_varianza": {
+            "type": "number",
+            "title": "Error Relativo Varianza"
+          },
+          "desviacion_estandar_muestral": {
+            "type": "number",
+            "title": "Desviacion Estandar Muestral"
+          },
+          "desviacion_estandar_teorica": {
+            "type": "number",
+            "title": "Desviacion Estandar Teorica"
+          },
+          "eficiencia": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Eficiencia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "traza": {
+            "items": {
+              "$ref": "#/components/schemas/PasoExponencial"
+            },
+            "type": "array",
+            "title": "Traza"
+          },
+          "supervivencia": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Supervivencia"
+          },
+          "constante_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Constante M"
+          },
+          "propuesta": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Propuesta"
+          },
+          "envolvente": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Envolvente"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "n",
+          "muestra",
+          "x",
+          "densidad",
+          "media_muestral",
+          "media_teorica",
+          "error_estandar_media",
+          "error_relativo_media",
+          "varianza_muestral",
+          "varianza_teorica",
+          "error_relativo_varianza",
+          "desviacion_estandar_muestral",
+          "desviacion_estandar_teorica",
+          "eficiencia",
+          "traza",
+          "supervivencia",
+          "constante_m",
+          "propuesta",
+          "envolvente"
+        ],
+        "title": "Distribucion"
+      },
+      "DistribucionSolicitud": {
+        "properties": {
+          "semilla": {
+            "type": "integer",
+            "maximum": 2147483646.0,
+            "minimum": 1.0,
+            "title": "Semilla",
+            "default": 12345
+          },
+          "cantidad": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 2.0,
+            "title": "Cantidad",
+            "default": 200
+          },
+          "tasa": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.01,
+            "title": "Tasa",
+            "default": 20
+          },
+          "forma": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Forma",
+            "default": 2
+          },
+          "escala": {
+            "type": "number",
+            "maximum": 100000.0,
+            "minimum": 0.01,
+            "title": "Escala",
+            "default": 1500
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DistribucionSolicitud"
+      },
+      "Eficiencia": {
+        "properties": {
+          "propuestas": {
+            "type": "integer",
+            "title": "Propuestas"
+          },
+          "aceptaciones": {
+            "type": "integer",
+            "title": "Aceptaciones"
+          },
+          "eficiencia_empirica": {
+            "type": "number",
+            "title": "Eficiencia Empirica"
+          },
+          "eficiencia_teorica": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eficiencia Teorica"
+          },
+          "eficiencia_relativa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eficiencia Relativa"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "propuestas",
+          "aceptaciones",
+          "eficiencia_empirica",
+          "eficiencia_teorica",
+          "eficiencia_relativa"
+        ],
+        "title": "Eficiencia"
+      },
+      "ErrorHTTP": {
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "error",
+              "pendiente",
+              "no_disponible",
+              "no_encontrado",
+              "ocupado"
+            ],
+            "title": "Estado"
+          },
+          "mensaje": {
+            "type": "string",
+            "title": "Mensaje"
+          },
+          "detalles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Detalles",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "estado",
+          "mensaje"
+        ],
+        "title": "ErrorHTTP"
+      },
+      "Evento": {
+        "properties": {
+          "tiempo": {
+            "type": "number",
+            "title": "Tiempo"
+          },
+          "reserva": {
+            "type": "number",
+            "title": "Reserva"
+          },
+          "evento": {
+            "type": "string",
+            "title": "Evento"
+          },
+          "tasa_prima": {
+            "type": "number",
+            "title": "Tasa Prima"
+          },
+          "reserva_anterior": {
+            "type": "number",
+            "title": "Reserva Anterior"
+          },
+          "monto": {
+            "type": "number",
+            "title": "Monto"
+          },
+          "tasa_aplicada": {
+            "type": "number",
+            "title": "Tasa Aplicada"
+          },
+          "primas_acumuladas": {
+            "type": "number",
+            "title": "Primas Acumuladas"
+          },
+          "siniestros_acumulados": {
+            "type": "number",
+            "title": "Siniestros Acumulados"
+          },
+          "cantidad_siniestros": {
+            "type": "integer",
+            "title": "Cantidad Siniestros"
+          },
+          "capital_minimo": {
+            "type": "number",
+            "title": "Capital Minimo"
+          },
+          "tiempo_ruina": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tiempo Ruina"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tiempo",
+          "reserva",
+          "evento",
+          "tasa_prima",
+          "reserva_anterior",
+          "monto",
+          "tasa_aplicada",
+          "primas_acumuladas",
+          "siniestros_acumulados",
+          "cantidad_siniestros",
+          "capital_minimo",
+          "tiempo_ruina"
+        ],
+        "title": "Evento"
+      },
+      "Experimento": {
+        "properties": {
+          "barrido": {
+            "$ref": "#/components/schemas/Barrido"
+          },
+          "segundos": {
+            "type": "number",
+            "title": "Segundos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "barrido",
+          "segundos"
+        ],
+        "title": "Experimento"
+      },
+      "MonteCarloSolicitud": {
+        "properties": {
+          "semilla": {
+            "type": "integer",
+            "maximum": 2147483646.0,
+            "minimum": 1.0,
+            "title": "Semilla",
+            "default": 12345
+          },
+          "replicas": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 2.0,
+            "title": "Replicas",
+            "default": 100
+          },
+          "capitales": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Capitales",
+            "default": [
+              0,
+              20000,
+              40000,
+              60000,
+              80000,
+              100000
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MonteCarloSolicitud"
+      },
+      "PasoExponencial": {
+        "properties": {
+          "uniforme": {
+            "type": "number",
+            "title": "Uniforme"
+          },
+          "tiempo": {
+            "type": "number",
+            "title": "Tiempo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "uniforme",
+          "tiempo"
+        ],
+        "title": "PasoExponencial"
+      },
+      "PasoLCG": {
+        "properties": {
+          "anterior": {
+            "type": "integer",
+            "title": "Anterior"
+          },
+          "siguiente": {
+            "type": "integer",
+            "title": "Siguiente"
+          },
+          "uniforme": {
+            "type": "number",
+            "title": "Uniforme"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "anterior",
+          "siguiente",
+          "uniforme"
+        ],
+        "title": "PasoLCG"
+      },
+      "PuntoConvergencia": {
+        "properties": {
+          "politica": {
+            "type": "string",
+            "title": "Politica"
+          },
+          "capital": {
+            "type": "number",
+            "title": "Capital"
+          },
+          "puntos": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Puntos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "politica",
+          "capital",
+          "puntos"
+        ],
+        "title": "PuntoConvergencia"
+      },
+      "PuntoTrayectoria": {
+        "properties": {
+          "tiempo": {
+            "type": "number",
+            "title": "Tiempo"
+          },
+          "reserva": {
+            "type": "number",
+            "title": "Reserva"
+          },
+          "evento": {
+            "type": "string",
+            "title": "Evento"
+          },
+          "tasa_prima": {
+            "type": "number",
+            "title": "Tasa Prima"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tiempo",
+          "reserva",
+          "evento",
+          "tasa_prima"
+        ],
+        "title": "PuntoTrayectoria"
+      },
+      "Respuesta_Actuarial_": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "$ref": "#/components/schemas/Actuarial"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[Actuarial]"
+      },
+      "Respuesta_Distribucion_": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "$ref": "#/components/schemas/Distribucion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[Distribucion]"
+      },
+      "Respuesta_Experimento_": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "$ref": "#/components/schemas/Experimento"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[Experimento]"
+      },
+      "Respuesta_Secuencia_": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "$ref": "#/components/schemas/Secuencia"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[Secuencia]"
+      },
+      "Respuesta_Trayectorias_": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "$ref": "#/components/schemas/Trayectorias"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[Trayectorias]"
+      },
+      "Respuesta_list_PuntoConvergencia__": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "items": {
+              "$ref": "#/components/schemas/PuntoConvergencia"
+            },
+            "type": "array",
+            "title": "Resultados"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[list[PuntoConvergencia]]"
+      },
+      "Respuesta_list_ResultadoPrueba__": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "items": {
+              "$ref": "#/components/schemas/ResultadoPrueba"
+            },
+            "type": "array",
+            "title": "Resultados"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[list[ResultadoPrueba]]"
+      },
+      "ResultadoExperimento": {
+        "properties": {
+          "capital_inicial": {
+            "type": "number",
+            "title": "Capital Inicial"
+          },
+          "politica_primas": {
+            "type": "string",
+            "title": "Politica Primas"
+          },
+          "replicas": {
+            "type": "integer",
+            "title": "Replicas"
+          },
+          "cantidad_ruinas": {
+            "type": "integer",
+            "title": "Cantidad Ruinas"
+          },
+          "probabilidad_ruina": {
+            "type": "number",
+            "title": "Probabilidad Ruina"
+          },
+          "error_estandar": {
+            "type": "number",
+            "title": "Error Estandar"
+          },
+          "ic_inferior": {
+            "type": "number",
+            "title": "Ic Inferior"
+          },
+          "ic_superior": {
+            "type": "number",
+            "title": "Ic Superior"
+          },
+          "media_capital_final": {
+            "type": "number",
+            "title": "Media Capital Final"
+          },
+          "varianza_capital_final": {
+            "type": "number",
+            "title": "Varianza Capital Final"
+          },
+          "tiempo_medio_ruina": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tiempo Medio Ruina"
+          },
+          "capitales_finales": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Capitales Finales",
+            "default": []
+          },
+          "convergencia": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Convergencia",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "capital_inicial",
+          "politica_primas",
+          "replicas",
+          "cantidad_ruinas",
+          "probabilidad_ruina",
+          "error_estandar",
+          "ic_inferior",
+          "ic_superior",
+          "media_capital_final",
+          "varianza_capital_final",
+          "tiempo_medio_ruina"
+        ],
+        "title": "ResultadoExperimento"
+      },
+      "ResultadoPrueba": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "estadistico": {
+            "type": "number",
+            "title": "Estadistico"
+          },
+          "p_valor": {
+            "type": "number",
+            "title": "P Valor"
+          },
+          "alfa": {
+            "type": "number",
+            "title": "Alfa"
+          },
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nombre",
+          "estadistico",
+          "p_valor",
+          "alfa",
+          "decision"
+        ],
+        "title": "ResultadoPrueba"
+      },
+      "ResultadoReplica": {
+        "properties": {
+          "hubo_ruina": {
+            "type": "boolean",
+            "title": "Hubo Ruina"
+          },
+          "tiempo_ruina": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tiempo Ruina"
+          },
+          "capital_final": {
+            "type": "number",
+            "title": "Capital Final"
+          },
+          "capital_minimo": {
+            "type": "number",
+            "title": "Capital Minimo"
+          },
+          "cantidad_siniestros": {
+            "type": "integer",
+            "title": "Cantidad Siniestros"
+          },
+          "monto_total_siniestros": {
+            "type": "number",
+            "title": "Monto Total Siniestros"
+          },
+          "total_primas": {
+            "type": "number",
+            "title": "Total Primas"
+          },
+          "trayectoria": {
+            "items": {
+              "$ref": "#/components/schemas/PuntoTrayectoria"
+            },
+            "type": "array",
+            "title": "Trayectoria",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "hubo_ruina",
+          "tiempo_ruina",
+          "capital_final",
+          "capital_minimo",
+          "cantidad_siniestros",
+          "monto_total_siniestros",
+          "total_primas"
+        ],
+        "title": "ResultadoReplica"
+      },
+      "ResumenExperimento": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "clasificacion",
+          "replicas",
+          "semilla",
+          "procedencia"
+        ],
+        "title": "ResumenExperimento"
+      },
+      "Salud": {
+        "properties": {
+          "estado": {
+            "type": "string",
+            "const": "ok",
+            "title": "Estado"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "estado",
+          "version"
+        ],
+        "title": "Salud"
+      },
+      "Secuencia": {
+        "properties": {
+          "pasos": {
+            "items": {
+              "$ref": "#/components/schemas/PasoLCG"
+            },
+            "type": "array",
+            "title": "Pasos"
+          },
+          "multiplicador": {
+            "type": "integer",
+            "title": "Multiplicador"
+          },
+          "modulo": {
+            "type": "integer",
+            "title": "Modulo"
+          },
+          "periodo": {
+            "type": "integer",
+            "title": "Periodo"
+          },
+          "desplazamiento": {
+            "type": "integer",
+            "title": "Desplazamiento"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pasos",
+          "multiplicador",
+          "modulo",
+          "periodo",
+          "desplazamiento"
+        ],
+        "title": "Secuencia"
+      },
+      "SecuenciaSolicitud": {
+        "properties": {
+          "semilla": {
+            "type": "integer",
+            "maximum": 2147483646.0,
+            "minimum": 1.0,
+            "title": "Semilla",
+            "default": 12345
+          },
+          "cantidad": {
+            "type": "integer",
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Cantidad",
+            "default": 100
+          },
+          "desplazamiento": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Desplazamiento",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SecuenciaSolicitud"
+      },
+      "Serie": {
+        "properties": {
+          "politica": {
+            "type": "string",
+            "enum": [
+              "fija",
+              "variable"
+            ],
+            "title": "Politica"
+          },
+          "resultado": {
+            "$ref": "#/components/schemas/ResultadoReplica"
+          },
+          "eventos": {
+            "items": {
+              "$ref": "#/components/schemas/Evento"
+            },
+            "type": "array",
+            "title": "Eventos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "politica",
+          "resultado",
+          "eventos"
+        ],
+        "title": "Serie"
+      },
+      "Sistema": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "capacidades": {
+            "items": {
+              "$ref": "#/components/schemas/Capacidad"
+            },
+            "type": "array",
+            "title": "Capacidades"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nombre",
+          "version",
+          "commit",
+          "cambios_locales",
+          "capacidades"
+        ],
+        "title": "Sistema"
+      },
+      "TrayectoriaSolicitud": {
+        "properties": {
+          "semilla": {
+            "type": "integer",
+            "maximum": 2147483646.0,
+            "minimum": 1.0,
+            "title": "Semilla",
+            "default": 12345
+          },
+          "capital": {
+            "type": "number",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Capital",
+            "default": 50000
+          },
+          "politica": {
+            "type": "string",
+            "enum": [
+              "fija",
+              "variable"
+            ],
+            "title": "Politica",
+            "default": "fija"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TrayectoriaSolicitud"
+      },
+      "Trayectorias": {
+        "properties": {
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/Serie"
+            },
+            "type": "array",
+            "title": "Series"
+          },
+          "emparejamiento": {
+            "type": "string",
+            "title": "Emparejamiento"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "series",
+          "emparejamiento"
+        ],
+        "title": "Trayectorias"
+      },
+      "ValidacionSolicitud": {
+        "properties": {
+          "semilla": {
+            "type": "integer",
+            "maximum": 2147483646.0,
+            "minimum": 1.0,
+            "title": "Semilla",
+            "default": 12345
+          },
+          "cantidad": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 100.0,
+            "title": "Cantidad",
+            "default": 1000
+          },
+          "alfa": {
+            "type": "number",
+            "exclusiveMaximum": 1.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Alfa",
+            "default": 0.05
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ValidacionSolicitud"
+      }
+    }
+  }
+}
