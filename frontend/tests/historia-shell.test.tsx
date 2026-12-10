@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
 import {
   formatThousands,
@@ -136,11 +137,15 @@ describe('banda Tu escenario', () => {
   });
 });
 
+/** El shell se prueba con la escena cargando: la API nunca responde. */
 function renderStory(entry: string) {
+  vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise(() => {}));
   return render(
-    <MemoryRouter initialEntries={[entry]}>
-      <StoryRoutes />
-    </MemoryRouter>,
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter initialEntries={[entry]}>
+        <StoryRoutes />
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
 }
 
