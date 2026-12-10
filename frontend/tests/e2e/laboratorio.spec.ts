@@ -4,7 +4,7 @@ import { mkdir } from 'node:fs/promises';
 test('flujo científico real de extremo a extremo', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/laboratorio');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Solvencia y riesgo de ruina');
   await expect(page.getByText('API conectada')).toBeVisible();
   await page.getByRole('navigation').getByRole('link', { name: '01 Random engine' }).click();
@@ -97,7 +97,7 @@ test('modo científico protege parámetros y comunica oficial ausente', async ({
 
 test('errores de conexión son explícitos', async ({ page }) => {
   await page.route('**/api/v1/health', (route) => route.abort());
-  await page.goto('/');
+  await page.goto('/laboratorio');
   await expect(page.getByRole('alert')).toContainText('No hay conexión con la API');
 });
 
@@ -111,7 +111,7 @@ test('reflujo y capturas de módulos', async ({ page }) => {
     { width: 320, height: 780 },
   ]) {
     await page.setViewportSize(viewport);
-    await page.goto('/');
+    await page.goto('/laboratorio');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('path[data-from="Uniformes"][data-to="Exponencial"]')).toHaveCount(1);
     await expect(page.locator('path[data-from="Uniformes"][data-to="Gamma"]')).toHaveCount(1);

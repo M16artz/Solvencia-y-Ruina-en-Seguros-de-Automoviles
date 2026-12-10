@@ -2,6 +2,21 @@
 
 Laboratorio local React/TypeScript conectado al motor Python existente. Ocho módulos navegables; resultados didácticos separados de archivos piloto y oficiales. No se cambian algoritmos ni DTO compartidos del equipo. No se modifican los cambios previos de Ola 5 para implementar la web.
 
+## Historia guiada y laboratorio
+
+La aplicación abre en la **historia guiada**, pensada para la exposición: cuatro pasos sin teoría en pantalla.
+
+| Ruta | Paso | Datos del motor |
+|---|---|---|
+| `/` | Un futuro posible | `POST /api/v1/historia/futuros` (eventos de un futuro) |
+| `/500-futuros` | 500 futuros | `POST /api/v1/historia/barrido` |
+| `/cuanto-capital` | ¿Cuánto capital? | `POST /api/v1/historia/barrido` y `/historia/futuros` |
+| `/fija-o-variable` | ¿Fija o variable? | `POST /api/v1/historia/barrido` y `/historia/futuros` |
+
+El escenario (prima y dinero inicial, de $0 a $110.000) viaja en la URL (`?prima=fija&capital=20000`) y se aplica con **Guardar cambios**. La historia usa la semilla 12345, una malla de 12 capitales (0 a 110.000 cada 10.000) y 500 futuros por capital; un capital tipeado fuera de la malla usa los futuros del capital de malla inmediatamente inferior. La web no simula ni estima: solo cuenta y ordena valores que devuelve la API.
+
+Los ocho módulos técnicos del laboratorio viven bajo `/laboratorio` (por ejemplo `/laboratorio/monte-carlo`); las rutas anteriores (`/monte-carlo`, etc.) redirigen allí.
+
 ## Instalación
 
 Entorno verificado: Windows, Python 3.14.4, Node.js 24.15.0 y npm 11.12.1. El motor declara Python >=3.11; la instantánea `requirements-api.lock` reproduce el entorno Python 3.14 probado, no una matriz multiplataforma. Para otros Python compatibles, resolver `requirements.txt` y los extras del proyecto y ejecutar las pruebas; no se afirma haber probado esa matriz. El frontend declara Node 22.12 o superior de la rama 22, o Node >=24; se recomienda el Node 24 utilizado.

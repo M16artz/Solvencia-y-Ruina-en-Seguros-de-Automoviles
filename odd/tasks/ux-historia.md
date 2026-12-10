@@ -21,13 +21,13 @@ Branch `feature/ux-historia` (from `origin/feature/aplicacion-presentacion`). Al
 | ID | Specs | Route | Status | Commit |
 |---|---|---|---|---|
 | T1 | S10 | explore: map API vs screens, API gaps | done (L5) | — |
-| T2 | S9, S10 | API: `/historia/barrido` + `/historia/futuros` per L6 contract (+ pytest, OpenAPI, client) | pending | — |
-| T3 | S1, S2, S5, S6, S7, S4 | front shell: story routes, stepper, font, scenario band, playback bar, URL state; old lab under `/laboratorio` | pending | — |
-| T4 | S1, S9 | screen 1 Un futuro posible | pending | — |
-| T5 | S1, S8 | screen 2 500 futuros | pending | — |
-| T6 | S3 | screen 3 ¿Cuánto capital? live sweep + fan | pending | — |
-| T7 | S3 | screen 4 ¿Fija o variable? | pending | — |
-| T8 | all | tests (vitest, e2e, pytest), lint, build, docs | pending | — |
+| T2 | S9, S10 | API: `/historia/barrido` + `/historia/futuros` per L6 contract (+ pytest, OpenAPI, client) | done (21 tests; full suite 315 passed) | 034e567 |
+| T3 | S1, S2, S5, S6, S7, S4 | front shell: story routes, stepper, font, scenario band, playback bar, URL state; old lab under `/laboratorio` | done (vitest 27 passed, lint, build) | a2f602c, aa5947b |
+| T4 | S1, S9 | screen 1 Un futuro posible | done (5 tests) | e7e67c9 |
+| T5 | S1, S8 | screen 2 500 futuros | done (7 tests) | 47919ba |
+| T6 | S3 | screen 3 ¿Cuánto capital? live sweep + fan | done (5 tests) | 6024c11 |
+| T7 | S3 | screen 4 ¿Fija o variable? | done (5 tests) | 01b0f5b |
+| T8 | all | tests (vitest, e2e, pytest), lint, build, docs | done (L9) | this commit |
 
 ## Log
 
@@ -43,3 +43,6 @@ Branch `feature/ux-historia` (from `origin/feature/aplicacion-presentacion`). Al
   - `POST /historia/futuros {semilla, capital, politicas[1..2], replicas[1..100]}` → per replica × política: events (tiempo, tipo siniestro/cambio_anio, monto, reserva_anterior, reserva, tasa_aplicada), `tiempo_ruina`, `capital_final`, and premium per year. Same streams as above, so replica k matches replica k in `/historia/barrido` (pytest proves ruin flag/time/capital_final equality for a sample of replicas). Reuse the existing event-building helper of `trayectoria` (extract, don't duplicate).
   - Front: story is the main app at `/` (`/` = paso 1, `/500-futuros`, `/cuanto-capital`, `/fija-o-variable`); the existing ACTUARIA LAB modules move under `/laboratorio/...` reachable from a small footer link (kept for technical questions; not deleted). The web derives only display aggregates (e.g. cumulative ruins by time from per-replica `tiempo_ruina`); no simulation in the browser. Rendering ported from `design/app-historia/*.html` (SVG road, tickets, tank, mosaic, fans, bars, premium chart); the mockup JS engine is NOT ported.
   - Font: `@fontsource/atkinson-hyperlegible-next` (or the closest Fontsource package available) bundled locally like the existing fonts.
+- L7 (handoff, 2026-12-09): user paused ("continuamos en otra sesion"). T2 (API) and T3 (shell) were launched as parallel background workers that commit their own files (`feat(api): add guided story endpoints`, `feat(web): add guided story shell`). Next session: check `git log`/`git status` on feature/ux-historia, verify each commit (pytest, npm test/lint/build), record hashes in T2/T3 rows, reconcile any uncommitted partial work, then T4–T7 screens, T8 checks. Mockups were shared via localhost.run from /tmp/maquetas-share (temporary link, dies with the session).
+- L8 (evidence): T2 committed 034e567; parent re-ran tests/integracion/test_historia_api.py → 21 passed. Event type field is `evento` (existing `Evento` schema reused); barrido 3.07 s first call, 0.02 s cached, ~1.3 MB; u* fija 40000, variable 10000 (seed 12345, N=500).
+- L9 (evidence, 2026-12-09): T3 worker died on quota; its uncommitted shell was verified and committed by the parent (a2f602c). T4-T7 built by four parallel workers with disjoint surfaces. Final checks: vitest 49 passed (7 files), eslint clean, build OK, pytest 315 passed, Playwright 7 passed (new `tests/e2e/historia.spec.ts` walks the four steps against the real API; lab e2e now enters through `/laboratorio`). `.venv` needed `requirements-api.lock` + `pip install -e .` and `playwright install chromium` as documented. Not ported from the mockups: "Otro futuro" / "Otros 500" (story seed fixed at 12345), continuous reserve curve between events on screen 1, "n de 500" partial progress and fan draw-in on screen 3 (would mean simulating/estimating in the browser, S10). Slices: each screen commit is its own ~750-1000 line slice.
