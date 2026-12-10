@@ -1269,6 +1269,170 @@
         }
       }
     },
+    "/api/v1/historia/barrido": {
+      "post": {
+        "tags": [
+          "Historia"
+        ],
+        "summary": "Historia Barrido",
+        "description": "Malla fija 0..110.000 USD (paso 10.000), 500 réplicas por política, mismos flujos que barrer_capital. En memoria por semilla (últimas 4).",
+        "operationId": "historia_barrido_api_v1_historia_barrido_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoriaBarridoSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_HistoriaBarrido_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/historia/futuros": {
+      "post": {
+        "tags": [
+          "Historia"
+        ],
+        "summary": "Historia Futuros",
+        "description": "Eventos de réplicas concretas; la réplica k coincide con la réplica k de /historia/barrido. Fuera de malla usa el flujo del capital de malla inferior.",
+        "operationId": "historia_futuros_api_v1_historia_futuros_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoriaFuturosSolicitud"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Respuesta_HistoriaFuturos_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorHTTP"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/experiments": {
       "get": {
         "tags": [
@@ -1702,6 +1866,48 @@
           "detalle"
         ],
         "title": "Capacidad"
+      },
+      "CapitalHistoria": {
+        "properties": {
+          "capital": {
+            "type": "number",
+            "title": "Capital"
+          },
+          "ruinas": {
+            "type": "integer",
+            "title": "Ruinas"
+          },
+          "probabilidad_ruina": {
+            "type": "number",
+            "title": "Probabilidad Ruina"
+          },
+          "ic_inferior": {
+            "type": "number",
+            "title": "Ic Inferior"
+          },
+          "ic_superior": {
+            "type": "number",
+            "title": "Ic Superior"
+          },
+          "futuros": {
+            "items": {
+              "$ref": "#/components/schemas/FuturoResumen"
+            },
+            "type": "array",
+            "title": "Futuros"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "capital",
+          "ruinas",
+          "probabilidad_ruina",
+          "ic_inferior",
+          "ic_superior",
+          "futuros"
+        ],
+        "title": "CapitalHistoria"
       },
       "CapitalesOptimos": {
         "properties": {
@@ -2294,6 +2500,251 @@
         ],
         "title": "Experimento"
       },
+      "FuturoHistoria": {
+        "properties": {
+          "replica": {
+            "type": "integer",
+            "title": "Replica"
+          },
+          "politica": {
+            "type": "string",
+            "enum": [
+              "fija",
+              "variable"
+            ],
+            "title": "Politica"
+          },
+          "ruina": {
+            "type": "boolean",
+            "title": "Ruina"
+          },
+          "tiempo_ruina": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tiempo Ruina"
+          },
+          "capital_final": {
+            "type": "number",
+            "title": "Capital Final"
+          },
+          "primas_por_anio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Primas Por Anio"
+          },
+          "eventos": {
+            "items": {
+              "$ref": "#/components/schemas/Evento"
+            },
+            "type": "array",
+            "title": "Eventos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "replica",
+          "politica",
+          "ruina",
+          "tiempo_ruina",
+          "capital_final",
+          "primas_por_anio",
+          "eventos"
+        ],
+        "title": "FuturoHistoria"
+      },
+      "FuturoResumen": {
+        "properties": {
+          "ruina": {
+            "type": "boolean",
+            "title": "Ruina"
+          },
+          "tiempo_ruina": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tiempo Ruina"
+          },
+          "capital_final": {
+            "type": "number",
+            "title": "Capital Final"
+          },
+          "prima_media_anual": {
+            "type": "number",
+            "title": "Prima Media Anual"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ruina",
+          "tiempo_ruina",
+          "capital_final",
+          "prima_media_anual"
+        ],
+        "title": "FuturoResumen"
+      },
+      "HistoriaBarrido": {
+        "properties": {
+          "capitales": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Capitales"
+          },
+          "umbral_ruina": {
+            "type": "number",
+            "title": "Umbral Ruina"
+          },
+          "nivel_confianza": {
+            "type": "number",
+            "title": "Nivel Confianza"
+          },
+          "emparejamiento": {
+            "type": "string",
+            "title": "Emparejamiento"
+          },
+          "politicas": {
+            "items": {
+              "$ref": "#/components/schemas/PoliticaHistoria"
+            },
+            "type": "array",
+            "title": "Politicas"
+          },
+          "segundos": {
+            "type": "number",
+            "title": "Segundos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "capitales",
+          "umbral_ruina",
+          "nivel_confianza",
+          "emparejamiento",
+          "politicas",
+          "segundos"
+        ],
+        "title": "HistoriaBarrido"
+      },
+      "HistoriaBarridoSolicitud": {
+        "properties": {
+          "semilla": {
+            "type": "integer",
+            "maximum": 2147483646.0,
+            "minimum": 1.0,
+            "title": "Semilla",
+            "default": 12345
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "HistoriaBarridoSolicitud"
+      },
+      "HistoriaFuturos": {
+        "properties": {
+          "capital": {
+            "type": "number",
+            "title": "Capital"
+          },
+          "capital_malla": {
+            "type": "number",
+            "title": "Capital Malla"
+          },
+          "indice_malla": {
+            "type": "integer",
+            "title": "Indice Malla"
+          },
+          "emparejamiento": {
+            "type": "string",
+            "title": "Emparejamiento"
+          },
+          "futuros": {
+            "items": {
+              "$ref": "#/components/schemas/FuturoHistoria"
+            },
+            "type": "array",
+            "title": "Futuros"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "capital",
+          "capital_malla",
+          "indice_malla",
+          "emparejamiento",
+          "futuros"
+        ],
+        "title": "HistoriaFuturos"
+      },
+      "HistoriaFuturosSolicitud": {
+        "properties": {
+          "semilla": {
+            "type": "integer",
+            "maximum": 2147483646.0,
+            "minimum": 1.0,
+            "title": "Semilla",
+            "default": 12345
+          },
+          "capital": {
+            "type": "number",
+            "maximum": 110000.0,
+            "minimum": 0.0,
+            "title": "Capital",
+            "default": 50000
+          },
+          "politicas": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "fija",
+                "variable"
+              ]
+            },
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Politicas",
+            "default": [
+              "fija",
+              "variable"
+            ]
+          },
+          "replicas": {
+            "items": {
+              "type": "integer",
+              "maximum": 499.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Replicas",
+            "default": [
+              0
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "HistoriaFuturosSolicitud"
+      },
       "MonteCarloSolicitud": {
         "properties": {
           "semilla": {
@@ -2374,6 +2825,44 @@
           "uniforme"
         ],
         "title": "PasoLCG"
+      },
+      "PoliticaHistoria": {
+        "properties": {
+          "politica": {
+            "type": "string",
+            "enum": [
+              "fija",
+              "variable"
+            ],
+            "title": "Politica"
+          },
+          "capital_optimo": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capital Optimo"
+          },
+          "capitales": {
+            "items": {
+              "$ref": "#/components/schemas/CapitalHistoria"
+            },
+            "type": "array",
+            "title": "Capitales"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "politica",
+          "capital_optimo",
+          "capitales"
+        ],
+        "title": "PoliticaHistoria"
       },
       "PuntoConvergencia": {
         "properties": {
@@ -2791,6 +3280,240 @@
           "resultados"
         ],
         "title": "Respuesta[Experimento]"
+      },
+      "Respuesta_HistoriaBarrido_": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "$ref": "#/components/schemas/HistoriaBarrido"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[HistoriaBarrido]"
+      },
+      "Respuesta_HistoriaFuturos_": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "estado": {
+            "type": "string",
+            "const": "disponible",
+            "title": "Estado"
+          },
+          "clasificacion": {
+            "type": "string",
+            "enum": [
+              "didactico",
+              "piloto",
+              "oficial"
+            ],
+            "title": "Clasificacion"
+          },
+          "configuracion": {
+            "$ref": "#/components/schemas/Configuracion"
+          },
+          "semilla": {
+            "type": "integer",
+            "title": "Semilla"
+          },
+          "horizonte": {
+            "type": "number",
+            "title": "Horizonte"
+          },
+          "replicas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replicas"
+          },
+          "unidades": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Unidades"
+          },
+          "procedencia": {
+            "type": "string",
+            "title": "Procedencia"
+          },
+          "commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commit"
+          },
+          "cambios_locales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cambios Locales"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "advertencias": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advertencias"
+          },
+          "resultados": {
+            "$ref": "#/components/schemas/HistoriaFuturos"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "estado",
+          "clasificacion",
+          "configuracion",
+          "semilla",
+          "horizonte",
+          "replicas",
+          "unidades",
+          "procedencia",
+          "commit",
+          "cambios_locales",
+          "fecha",
+          "advertencias",
+          "resultados"
+        ],
+        "title": "Respuesta[HistoriaFuturos]"
       },
       "Respuesta_Secuencia_": {
         "properties": {

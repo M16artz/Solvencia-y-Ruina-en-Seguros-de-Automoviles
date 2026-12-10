@@ -15,6 +15,7 @@ from .esquemas import (
     TrayectoriaSolicitud, ActuarialSolicitud, MonteCarloSolicitud, Configuracion,
     Respuesta, Secuencia, Distribucion, Trayectorias, Actuarial, Experimento,
     ResumenExperimento, Salud, Sistema, PuntoConvergencia, ResultadoPrueba,
+    HistoriaBarridoSolicitud, HistoriaFuturosSolicitud, HistoriaBarrido, HistoriaFuturos,
 )
 
 app = FastAPI(title="ACTUARIA LAB", version="0.1.0", docs_url=None, redoc_url=None, description="Laboratorio local. Resultados didácticos y archivos científicos trazables. Las capacidades pendientes responden 501/503.")
@@ -131,6 +132,14 @@ def compare(body: TrayectoriaSolicitud, lab: Laboratorio = Lab):
 @router.post("/monte-carlo/run", response_model=Respuesta[Experimento], tags=["Experimentos"])
 def run(body: MonteCarloSolicitud, lab: Laboratorio = Lab):
     return lab.monte_carlo(**body.model_dump())
+
+@router.post("/historia/barrido", response_model=Respuesta[HistoriaBarrido], tags=["Historia"], description="Malla fija 0..110.000 USD (paso 10.000), 500 réplicas por política, mismos flujos que barrer_capital. En memoria por semilla (últimas 4).")
+def historia_barrido(body: HistoriaBarridoSolicitud, lab: Laboratorio = Lab):
+    return lab.historia_barrido(body.semilla)
+
+@router.post("/historia/futuros", response_model=Respuesta[HistoriaFuturos], tags=["Historia"], description="Eventos de réplicas concretas; la réplica k coincide con la réplica k de /historia/barrido. Fuera de malla usa el flujo del capital de malla inferior.")
+def historia_futuros(body: HistoriaFuturosSolicitud, lab: Laboratorio = Lab):
+    return lab.historia_futuros(**body.model_dump())
 
 @router.get("/experiments", response_model=list[ResumenExperimento], tags=["Experimentos"])
 def experiments(lab: Laboratorio = Lab):

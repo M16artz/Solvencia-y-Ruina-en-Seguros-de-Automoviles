@@ -6,6 +6,8 @@ export type Trajectory = Schema['Respuesta_Trayectorias_'];
 export type Distribution = Schema['Respuesta_Distribucion_'];
 export type Sequence = Schema['Respuesta_Secuencia_'];
 export type Validation = Schema['Respuesta_list_ResultadoPrueba__'];
+export type StorySweep = Schema['Respuesta_HistoriaBarrido_'];
+export type StoryFutures = Schema['Respuesta_HistoriaFuturos_'];
 
 export class ApiError extends Error {
   constructor(
@@ -53,4 +55,8 @@ export const api = {
   validation: (body: Schema['ValidacionSolicitud']) =>
     request<Validation>('/random/validate', body),
   validationReport: (mode: 'dev' | 'official') => request<Validation>(`/validation?modo=${mode}`),
+  historiaBarrido: (body: Schema['HistoriaBarridoSolicitud'], signal?: AbortSignal) =>
+    request<StorySweep>('/historia/barrido', body, signal),
+  historiaFuturos: (body: Schema['HistoriaFuturosSolicitud'], signal?: AbortSignal) =>
+    request<StoryFutures>('/historia/futuros', body, signal),
 };

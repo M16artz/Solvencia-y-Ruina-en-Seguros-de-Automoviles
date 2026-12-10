@@ -4,7 +4,9 @@ from pathlib import Path
 from threading import BoundedSemaphore, Lock
 from collections import OrderedDict
 from time import perf_counter
+from types import SimpleNamespace
 from uuid import uuid4
+from bisect import bisect_right
 import json
 import math
 
@@ -16,7 +18,10 @@ from seguros.distribuciones.validacion import validar_distribucion
 from seguros.dominio.modelos import prima_pura
 from seguros.dominio.politicas import PoliticaPrimaFija, PoliticaPrimaVariable
 from seguros.simulacion.motor import MotorSimulacion
-from seguros.experimentacion.barrido import barrer_capital
+from seguros.aleatoriedad.semillas import PresupuestoSemillas, crear_subflujo
+from seguros.experimentacion.barrido import (
+    UNIFORMES_POR_REPLICA, barrer_capital, intervalo_wilson, _capital_optimo, _construir_politica,
+)
 from seguros.aplicacion.casos_uso import parametros, escenarios
 from seguros.infraestructura.configuracion import cargar_configuracion
 from seguros.infraestructura.exportadores import normalizar, metadatos
@@ -28,6 +33,39 @@ ADVERTENCIAS = [
     "Óptimo puntual restringido a la malla, con criterio vigente p <= umbral.",
     "Cero ruinas observadas no demuestra riesgo nulo.",
 ]
+
+
+# Malla fija de la historia guiada: mismos flujos que barrer_capital con esta malla y N.
+CAPITALES_HISTORIA = [10000.0 * i for i in range(12)]
+REPLICAS_HISTORIA = 500
+EMPAREJAMIENTO_HISTORIA = (
+    "Subflujo (capital de malla, réplica) idéntico al barrido; fija y variable comparten flujo. "
+    "Un capital fuera de malla usa el flujo del capital de malla inferior con su propia reserva inicial."
+)
+
+
+def eventos_trayectoria(resultado, capital):
+    """Contabilidad por evento de una trayectoria registrada por el motor."""
+    eventos = []
+    primas = siniestros = 0.0
+    cantidad = 0
+    minimo = capital
+    anterior = None
+    for punto in resultado.trayectoria:
+        aplicada = anterior.tasa_prima if anterior else punto.tasa_prima
+        ingreso = aplicada * (punto.tiempo - anterior.tiempo) if anterior else 0.0
+        antes = anterior.reserva + ingreso if anterior else punto.reserva
+        monto = antes - punto.reserva if punto.evento == "siniestro" else 0.0
+        primas += ingreso
+        siniestros += monto
+        cantidad += punto.evento == "siniestro"
+        minimo = min(minimo, punto.reserva)
+        eventos.append(dict(**asdict(punto), reserva_anterior=antes, monto=monto,
+            tasa_aplicada=aplicada, primas_acumuladas=primas, siniestros_acumulados=siniestros,
+            cantidad_siniestros=cantidad, capital_minimo=minimo,
+            tiempo_ruina=resultado.tiempo_ruina if resultado.tiempo_ruina is not None and resultado.tiempo_ruina <= punto.tiempo else None))
+        anterior = punto
+    return eventos
 
 
 class NoDisponible(Exception):
@@ -61,6 +99,7 @@ class Laboratorio:
         self._memoria = OrderedDict()
         self._lock = Lock()
         self._cpu = BoundedSemaphore(1)
+        self._historia = OrderedDict()
 
     def configuracion(self, modo="dev"):
         return cargar_configuracion(self.raiz / "config" / ("oficial.json" if modo == "official" else "dev.json"))
@@ -119,26 +158,7 @@ class Laboratorio:
             if not comparar and nombre != politica:
                 continue
             resultado = MotorSimulacion().simular(p, pol, RegistroUniformes(semilla), registrar_trayectoria=True)
-            eventos = []
-            primas = siniestros = 0.0
-            cantidad = 0
-            minimo = capital
-            anterior = None
-            for punto in resultado.trayectoria:
-                aplicada = anterior.tasa_prima if anterior else punto.tasa_prima
-                ingreso = aplicada * (punto.tiempo - anterior.tiempo) if anterior else 0.0
-                antes = anterior.reserva + ingreso if anterior else punto.reserva
-                monto = antes - punto.reserva if punto.evento == "siniestro" else 0.0
-                primas += ingreso
-                siniestros += monto
-                cantidad += punto.evento == "siniestro"
-                minimo = min(minimo, punto.reserva)
-                eventos.append(dict(**asdict(punto), reserva_anterior=antes, monto=monto,
-                    tasa_aplicada=aplicada, primas_acumuladas=primas, siniestros_acumulados=siniestros,
-                    cantidad_siniestros=cantidad, capital_minimo=minimo,
-                    tiempo_ruina=resultado.tiempo_ruina if resultado.tiempo_ruina is not None and resultado.tiempo_ruina <= punto.tiempo else None))
-                anterior = punto
-            series.append(dict(politica=nombre, resultado=asdict(resultado), eventos=eventos))
+            series.append(dict(politica=nombre, resultado=asdict(resultado), eventos=eventos_trayectoria(resultado, capital)))
         return self.envolver(dict(series=series, emparejamiento="Mismo flujo LCG y siniestros compartidos: el muestreo no depende de la política."), c)
 
     def actuarial(self, capital):
@@ -165,6 +185,75 @@ class Laboratorio:
             return datos
         finally:
             self._cpu.release()
+
+    def _config_historia(self, semilla):
+        return dict(self.configuracion(), semilla_base=semilla, replicas=REPLICAS_HISTORIA, capitales=CAPITALES_HISTORIA)
+
+    @staticmethod
+    def _presupuesto_historia():
+        return PresupuestoSemillas(len(CAPITALES_HISTORIA), REPLICAS_HISTORIA, UNIFORMES_POR_REPLICA)
+
+    def historia_barrido(self, semilla):
+        """Malla de la historia con el detalle por réplica que barrer_capital no conserva."""
+        with self._lock:
+            if semilla in self._historia:
+                self._historia.move_to_end(semilla)
+                return self._historia[semilla]
+        if not self._cpu.acquire(blocking=False):
+            raise Ocupado("Ya hay un experimento en ejecución. Espera su finalización.")
+        try:
+            c = self._config_historia(semilla)
+            presupuesto = self._presupuesto_historia()
+            motor = MotorSimulacion()
+            inicio = perf_counter()
+            politicas = {}
+            for escenario in escenarios(c):
+                politica = _construir_politica(escenario)
+                capital = float(escenario.parametros.capital_inicial)
+                indice = CAPITALES_HISTORIA.index(capital)
+                futuros = []
+                for replica in range(REPLICAS_HISTORIA):
+                    r = motor.simular(escenario.parametros, politica, crear_subflujo(semilla, indice, replica, presupuesto))
+                    futuros.append(dict(ruina=r.hubo_ruina, tiempo_ruina=r.tiempo_ruina, capital_final=r.capital_final,
+                                        prima_media_anual=r.total_primas / c["horizonte_anios"]))
+                ruinas = sum(f["ruina"] for f in futuros)
+                ic_inferior, ic_superior = intervalo_wilson(ruinas, REPLICAS_HISTORIA, c["nivel_confianza"])
+                politicas.setdefault(escenario.tipo_politica, []).append(dict(
+                    capital=capital, ruinas=ruinas, probabilidad_ruina=ruinas / REPLICAS_HISTORIA,
+                    ic_inferior=ic_inferior, ic_superior=ic_superior, futuros=futuros))
+            salida = [dict(politica=nombre, capitales=puntos, capital_optimo=_capital_optimo(
+                [SimpleNamespace(capital_inicial=p["capital"], probabilidad_ruina=p["probabilidad_ruina"]) for p in puntos],
+                c["umbral_ruina"])) for nombre, puntos in sorted(politicas.items())]
+            datos = self.envolver(dict(capitales=CAPITALES_HISTORIA, umbral_ruina=c["umbral_ruina"],
+                nivel_confianza=c["nivel_confianza"], emparejamiento=EMPAREJAMIENTO_HISTORIA,
+                politicas=salida, segundos=perf_counter() - inicio), c)
+            with self._lock:
+                self._historia[semilla] = datos
+                while len(self._historia) > 4:
+                    self._historia.popitem(last=False)
+            return datos
+        finally:
+            self._cpu.release()
+
+    def historia_futuros(self, semilla, capital, politicas, replicas):
+        """Trayectorias completas de réplicas concretas, con los flujos de historia_barrido."""
+        c = self._config_historia(semilla)
+        presupuesto = self._presupuesto_historia()
+        indice = max(0, bisect_right(CAPITALES_HISTORIA, capital) - 1)
+        motor = MotorSimulacion()
+        futuros = []
+        for escenario in escenarios(dict(c, capitales=[capital])):
+            if escenario.tipo_politica not in politicas:
+                continue
+            politica = _construir_politica(escenario)
+            for replica in replicas:
+                r = motor.simular(escenario.parametros, politica, crear_subflujo(semilla, indice, replica, presupuesto), registrar_trayectoria=True)
+                futuros.append(dict(replica=replica, politica=escenario.tipo_politica, ruina=r.hubo_ruina,
+                    tiempo_ruina=r.tiempo_ruina, capital_final=r.capital_final,
+                    primas_por_anio=[p.tasa_prima for p in r.trayectoria if p.evento in ("inicio", "cambio_anio")],
+                    eventos=eventos_trayectoria(r, capital)))
+        return self.envolver(dict(capital=capital, capital_malla=CAPITALES_HISTORIA[indice], indice_malla=indice,
+            emparejamiento=EMPAREJAMIENTO_HISTORIA, futuros=futuros), c)
 
     def archivos(self):
         return {f"archivo-{p.parent.parent.name}": p for p in sorted((self.raiz / "resultados").glob("*/tablas/barrido.json"))}

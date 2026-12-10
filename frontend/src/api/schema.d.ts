@@ -279,6 +279,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/historia/barrido': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Historia Barrido
+     * @description Malla fija 0..110.000 USD (paso 10.000), 500 réplicas por política, mismos flujos que barrer_capital. En memoria por semilla (últimas 4).
+     */
+    post: operations['historia_barrido_api_v1_historia_barrido_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/historia/futuros': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Historia Futuros
+     * @description Eventos de réplicas concretas; la réplica k coincide con la réplica k de /historia/barrido. Fuera de malla usa el flujo del capital de malla inferior.
+     */
+    post: operations['historia_futuros_api_v1_historia_futuros_post'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/experiments': {
     parameters: {
       query?: never;
@@ -394,6 +434,21 @@ export interface components {
       estado: 'disponible' | 'pendiente' | 'no_disponible';
       /** Detalle */
       detalle: string;
+    };
+    /** CapitalHistoria */
+    CapitalHistoria: {
+      /** Capital */
+      capital: number;
+      /** Ruinas */
+      ruinas: number;
+      /** Probabilidad Ruina */
+      probabilidad_ruina: number;
+      /** Ic Inferior */
+      ic_inferior: number;
+      /** Ic Superior */
+      ic_superior: number;
+      /** Futuros */
+      futuros: components['schemas']['FuturoResumen'][];
     };
     /** CapitalesOptimos */
     CapitalesOptimos: {
@@ -612,6 +667,101 @@ export interface components {
       /** Segundos */
       segundos: number;
     };
+    /** FuturoHistoria */
+    FuturoHistoria: {
+      /** Replica */
+      replica: number;
+      /**
+       * Politica
+       * @enum {string}
+       */
+      politica: 'fija' | 'variable';
+      /** Ruina */
+      ruina: boolean;
+      /** Tiempo Ruina */
+      tiempo_ruina: number | null;
+      /** Capital Final */
+      capital_final: number;
+      /** Primas Por Anio */
+      primas_por_anio: number[];
+      /** Eventos */
+      eventos: components['schemas']['Evento'][];
+    };
+    /** FuturoResumen */
+    FuturoResumen: {
+      /** Ruina */
+      ruina: boolean;
+      /** Tiempo Ruina */
+      tiempo_ruina: number | null;
+      /** Capital Final */
+      capital_final: number;
+      /** Prima Media Anual */
+      prima_media_anual: number;
+    };
+    /** HistoriaBarrido */
+    HistoriaBarrido: {
+      /** Capitales */
+      capitales: number[];
+      /** Umbral Ruina */
+      umbral_ruina: number;
+      /** Nivel Confianza */
+      nivel_confianza: number;
+      /** Emparejamiento */
+      emparejamiento: string;
+      /** Politicas */
+      politicas: components['schemas']['PoliticaHistoria'][];
+      /** Segundos */
+      segundos: number;
+    };
+    /** HistoriaBarridoSolicitud */
+    HistoriaBarridoSolicitud: {
+      /**
+       * Semilla
+       * @default 12345
+       */
+      semilla: number;
+    };
+    /** HistoriaFuturos */
+    HistoriaFuturos: {
+      /** Capital */
+      capital: number;
+      /** Capital Malla */
+      capital_malla: number;
+      /** Indice Malla */
+      indice_malla: number;
+      /** Emparejamiento */
+      emparejamiento: string;
+      /** Futuros */
+      futuros: components['schemas']['FuturoHistoria'][];
+    };
+    /** HistoriaFuturosSolicitud */
+    HistoriaFuturosSolicitud: {
+      /**
+       * Semilla
+       * @default 12345
+       */
+      semilla: number;
+      /**
+       * Capital
+       * @default 50000
+       */
+      capital: number;
+      /**
+       * Politicas
+       * @default [
+       *       "fija",
+       *       "variable"
+       *     ]
+       */
+      politicas: ('fija' | 'variable')[];
+      /**
+       * Replicas
+       * @default [
+       *       0
+       *     ]
+       */
+      replicas: number[];
+    };
     /** MonteCarloSolicitud */
     MonteCarloSolicitud: {
       /**
@@ -652,6 +802,18 @@ export interface components {
       siguiente: number;
       /** Uniforme */
       uniforme: number;
+    };
+    /** PoliticaHistoria */
+    PoliticaHistoria: {
+      /**
+       * Politica
+       * @enum {string}
+       */
+      politica: 'fija' | 'variable';
+      /** Capital Optimo */
+      capital_optimo: number | null;
+      /** Capitales */
+      capitales: components['schemas']['CapitalHistoria'][];
     };
     /** PuntoConvergencia */
     PuntoConvergencia: {
@@ -783,6 +945,80 @@ export interface components {
       /** Advertencias */
       advertencias: string[];
       resultados: components['schemas']['Experimento'];
+    };
+    /** Respuesta[HistoriaBarrido] */
+    Respuesta_HistoriaBarrido_: {
+      /** Id */
+      id: string;
+      /**
+       * Estado
+       * @constant
+       */
+      estado: 'disponible';
+      /**
+       * Clasificacion
+       * @enum {string}
+       */
+      clasificacion: 'didactico' | 'piloto' | 'oficial';
+      configuracion: components['schemas']['Configuracion'];
+      /** Semilla */
+      semilla: number;
+      /** Horizonte */
+      horizonte: number;
+      /** Replicas */
+      replicas: number | null;
+      /** Unidades */
+      unidades: {
+        [key: string]: string;
+      };
+      /** Procedencia */
+      procedencia: string;
+      /** Commit */
+      commit: string | null;
+      /** Cambios Locales */
+      cambios_locales: boolean | null;
+      /** Fecha */
+      fecha: string | null;
+      /** Advertencias */
+      advertencias: string[];
+      resultados: components['schemas']['HistoriaBarrido'];
+    };
+    /** Respuesta[HistoriaFuturos] */
+    Respuesta_HistoriaFuturos_: {
+      /** Id */
+      id: string;
+      /**
+       * Estado
+       * @constant
+       */
+      estado: 'disponible';
+      /**
+       * Clasificacion
+       * @enum {string}
+       */
+      clasificacion: 'didactico' | 'piloto' | 'oficial';
+      configuracion: components['schemas']['Configuracion'];
+      /** Semilla */
+      semilla: number;
+      /** Horizonte */
+      horizonte: number;
+      /** Replicas */
+      replicas: number | null;
+      /** Unidades */
+      unidades: {
+        [key: string]: string;
+      };
+      /** Procedencia */
+      procedencia: string;
+      /** Commit */
+      commit: string | null;
+      /** Cambios Locales */
+      cambios_locales: boolean | null;
+      /** Fecha */
+      fecha: string | null;
+      /** Advertencias */
+      advertencias: string[];
+      resultados: components['schemas']['HistoriaFuturos'];
     };
     /** Respuesta[Secuencia] */
     Respuesta_Secuencia_: {
@@ -2175,6 +2411,144 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['Respuesta_Experimento_'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+      /** @description Not Implemented */
+      501: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+    };
+  };
+  historia_barrido_api_v1_historia_barrido_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['HistoriaBarridoSolicitud'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Respuesta_HistoriaBarrido_'];
+        };
+      };
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+      /** @description Unprocessable Content */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+      /** @description Not Implemented */
+      501: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+      /** @description Service Unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorHTTP'];
+        };
+      };
+    };
+  };
+  historia_futuros_api_v1_historia_futuros_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['HistoriaFuturosSolicitud'];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Respuesta_HistoriaFuturos_'];
         };
       };
       /** @description Not Found */
