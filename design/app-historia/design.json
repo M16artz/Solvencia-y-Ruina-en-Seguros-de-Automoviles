@@ -1,0 +1,34 @@
+{
+  "title": "Historia guiada",
+  "brief": "La app completa como una historia guiada de 4 secciones, en estilo editorial claro y sin teoría (fórmulas, generadores y pruebas quedan para las diapositivas): 1) Un futuro posible: choques, reclamos y la caja en cinco años; 2) 500 futuros: 500 aseguradoras que se ponen en rojo al quebrar, el porcentaje en vivo frente a la meta y una línea de cuándo quiebran; 3) ¿Cuánto capital?: se simulan en vivo todos los capitales, las barras crecen mientras terminan los futuros y un abanico de líneas muestra por qué más dinero inicial toca menos veces $0; 4) ¿Fija o variable?: las dos primas con los mismos choques, abanicos, prima de cada año y la búsqueda en vivo del capital mínimo de cada una. En todas las pantallas, una banda «Tu escenario» muestra el dinero inicial, la prima y los futuros (se guarda con «Guardar cambios» o Enter); bajo la escena, una barra de reproducción siempre visible (reproducir, paso atrás/adelante, inicio, final, velocidad). Sin ventanas emergentes. Tipografía Atkinson Hyperlegible Next, mucho espacio; prima y capital viajan entre secciones en la URL al aplicar. Datos de ejemplo generados en el navegador.",
+  "artboards": [
+    {
+      "file": "01-un-futuro.html",
+      "title": "1 · Un futuro posible",
+      "tradeoff": "Un solo futuro hace visible qué significa quebrar.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-mil-futuros.html",
+      "title": "2 · 500 futuros",
+      "tradeoff": "Un futuro es suerte; para un porcentaje hacen falta muchos.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-cuanto-capital.html",
+      "title": "3 · ¿Cuánto capital?",
+      "tradeoff": "Responde la pregunta del proyecto simulándola en vivo: el abanico muestra por qué con más dinero inicial menos futuros tocan $0, y las barras dan el capital mínimo.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-fija-o-variable.html",
+      "title": "4 · ¿Fija o variable?",
+      "tradeoff": "Compara las dos primas con los mismos choques: la variable sube después de un mal año y por eso aguanta con menos capital, a cambio de cobrar más.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
