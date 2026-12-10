@@ -1,0 +1,83 @@
+/* Paso 3 ¿Cuánto capital? (design/app-historia/03-cuanto-capital.html). */
+.historia .cc-visual {
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+  min-height: 0;
+}
+.historia .cc-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.historia .cc-visual .col {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.historia .cc-visual .col-label,
+.historia .cc-visual .guide {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.historia .cc-visual .caption {
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+.historia .cc-visual .caption b {
+  color: var(--ink);
+}
+.historia .cc-visual .answer p {
+  margin: 0;
+}
+.historia .cc-visual .ans-line {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.historia .cc-visual .ans-line b {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--money);
+  margin-left: 6px;
+}
+.historia .cc-visual .ans-sub {
+  font-size: 17px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.historia .cc-visual .waiting,
+.historia .cc-state {
+  margin: 0;
+  font-size: 19px;
+  color: var(--muted);
+}
+.historia .cc-state[role='alert'] {
+  color: var(--danger);
+  font-weight: 700;
+}
+.historia .cc-visual .hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.historia .cc-visual .hit:focus {
+  outline: none;
+}
+.historia .cc-visual .hit:focus-visible {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.historia .cc-visual .hit:hover {
+  fill: rgba(29, 31, 33, 0.05);
+}
+
+@media (max-width: 1100px) {
+  .historia .cc-visual {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
