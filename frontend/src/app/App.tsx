@@ -112,7 +112,7 @@ export default function App() {
           Saltar al laboratorio
         </a>
         <header className="app-header">
-          <Link to="/" className="brand" aria-label="ACTUARIA LAB, inicio">
+          <Link to="/laboratorio" className="brand" aria-label="ACTUARIA LAB, inicio">
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path d="M4 40L20 7h12l12 33H32L23 17 13 40Z" fill="currentColor" />
               <path d="M16 29h23v6H13Z" fill="#17191b" />
@@ -242,14 +242,23 @@ export default function App() {
               transition={{ duration: 0.16 }}
             >
               <Routes>
-                {modules.map((m, i) => (
-                  <Route path={m.path} key={m.path} element={components[i]} />
-                ))}
+                {/* Rutas relativas a /laboratorio/* (ver app/Root.tsx). */}
+                {modules.map((m, i) =>
+                  i === 0 ? (
+                    <Route index key={m.path} element={components[i]} />
+                  ) : (
+                    <Route
+                      path={m.path.slice('/laboratorio/'.length)}
+                      key={m.path}
+                      element={components[i]}
+                    />
+                  ),
+                )}
                 <Route
                   path="*"
                   element={
                     <Notice>
-                      El módulo no existe. <Link to="/">Volver al sistema</Link>
+                      El módulo no existe. <Link to="/laboratorio">Volver al sistema</Link>
                     </Notice>
                   }
                 />

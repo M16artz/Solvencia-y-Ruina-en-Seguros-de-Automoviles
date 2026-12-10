@@ -1,0 +1,490 @@
+/* Historia guiada: diseño editorial claro (design/app-historia/01..04). */
+.historia {
+  --paper: #f6f3ec;
+  --paper2: #ece7db;
+  --card: #fffdf8;
+  --ink: #1d1f21;
+  --muted: #4f5559;
+  --line: #d9d2c3;
+  --money: #1d6b45;
+  --money-fill: #2e8b5e;
+  --money-soft: #dcefe3;
+  --danger: #b3261e;
+  --danger-soft: #f6dedb;
+  --fija: #1d1f21;
+  --variable: #0f5f5a;
+  --halo: #ffd54a;
+  --pending: #8a5a00;
+  --font-story: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Inter, system-ui, sans-serif;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 20px/1.5 var(--font-story);
+  max-width: 1440px;
+  height: 100vh;
+  min-height: 900px;
+  margin-inline: auto;
+  padding: 72px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+html:has(.historia),
+body:has(.historia) {
+  background: #f6f3ec;
+  color-scheme: light;
+}
+.historia main {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  min-height: 0;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.historia .num,
+.historia output {
+  font-variant-numeric: tabular-nums;
+}
+.historia :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--halo);
+  border-radius: 8px;
+}
+.historia p {
+  max-width: none;
+}
+
+/* Cabecera: anterior · pasos · siguiente */
+.historia header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.historia header nav {
+  flex: 1;
+}
+.historia .stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.historia .stepper a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 5px 16px 5px 6px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.historia .stepper a:hover {
+  background: var(--paper2);
+  color: var(--ink);
+}
+.historia .stepper .n {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.historia .stepper a[aria-current='step'] {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+.historia .stepper a[aria-current='step'] .n {
+  background: var(--halo);
+  border-color: var(--halo);
+  color: var(--ink);
+}
+
+/* Pregunta */
+.historia h1 {
+  margin: 0;
+  font: 800 52px/1.08 var(--font-story);
+  letter-spacing: -0.015em;
+}
+.historia .why {
+  margin: 8px 0 0;
+  font-size: 21px;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* Botones */
+.historia .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font: 700 18px/1.2 var(--font-story);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.historia .btn:hover {
+  background: var(--paper2);
+}
+.historia .btn.primary {
+  background: var(--money);
+  border-color: var(--money);
+  color: #fff;
+}
+.historia .btn.primary:hover {
+  background: #17573a;
+}
+.historia .btn.dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+.historia .btn.text {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding-inline: 10px;
+}
+.historia .btn.text:hover {
+  background: var(--paper2);
+}
+.historia .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.historia .btn:disabled:hover {
+  background: var(--card);
+}
+.historia .btn.primary:disabled:hover {
+  background: var(--money);
+}
+.historia .btn.text:disabled:hover {
+  background: transparent;
+}
+.historia .chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.historia .chips label {
+  position: relative;
+}
+.historia .chips input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.historia .chips span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  font-weight: 700;
+  font-size: 18px;
+}
+.historia .chips input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+.historia .chips input:focus-visible {
+  box-shadow: none;
+  outline: none;
+}
+.historia .chips input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--halo);
+}
+.historia .chips input:disabled + span {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.historia .chips.sm span {
+  min-height: 44px;
+  padding: 4px 14px;
+  font-size: 17px;
+}
+
+/* Banda: Tu escenario */
+.historia .datos {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 24px 14px;
+}
+.historia .datos h2 {
+  margin: 0;
+  font: 700 15px/1.5 var(--font-story);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.historia .datos .head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 26px;
+  margin-bottom: 6px;
+}
+.historia .datos .row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+.historia .datos .row .save {
+  margin-left: auto;
+  min-width: 210px;
+}
+.historia .datos .static {
+  font-size: 18px;
+}
+.historia .datos .lbl {
+  font-weight: 700;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.historia .datos fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.historia .datos legend {
+  float: left;
+  font-weight: 700;
+  font-size: 18px;
+  margin-right: 10px;
+}
+.historia .datos .btn {
+  min-height: 44px;
+  padding: 6px 20px;
+}
+.historia .btn.save {
+  background: var(--money);
+  border-color: var(--money);
+  color: #fff;
+}
+.historia .btn.save:hover {
+  background: #17573a;
+}
+.historia .btn.save:disabled {
+  opacity: 1;
+  background: var(--money-soft);
+  border-color: var(--money-soft);
+  color: var(--money);
+  cursor: default;
+}
+.historia .btn.save:disabled:hover {
+  background: var(--money-soft);
+}
+.historia .money-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+.historia .money-input span {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--muted);
+}
+.historia .money-input input {
+  width: 7ch;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 20px var(--font-story);
+  font-variant-numeric: tabular-nums;
+}
+.historia .money-input input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.historia .money-input:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--halo);
+}
+.historia .money-input.invalid {
+  border-color: var(--danger);
+}
+.historia .msg {
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+.historia .msg.err {
+  color: var(--danger);
+  font-weight: 700;
+}
+.historia .msg.pending {
+  color: var(--pending);
+  font-weight: 700;
+}
+.historia .msg.saved {
+  color: var(--money);
+  font-weight: 700;
+}
+.historia .futuro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+/* Escena: ocupa el espacio entre la banda y la barra de reproducción. */
+.historia .scene {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Barra de reproducción, siempre visible bajo la escena */
+.historia .playbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding-top: 10px;
+  border-top: 2px solid var(--line);
+  align-self: end;
+}
+.historia .playbar > * {
+  flex-shrink: 0;
+}
+.historia .playbar .play {
+  min-width: 180px;
+}
+.historia .playbar .chips {
+  flex-wrap: nowrap;
+}
+.historia .pair {
+  display: inline-flex;
+}
+.historia .pair .btn:first-child {
+  border-radius: 999px 0 0 999px;
+}
+.historia .pair .btn + .btn {
+  border-radius: 0 999px 999px 0;
+  margin-left: -2px;
+}
+.historia .playbar fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.historia .playbar legend {
+  float: left;
+  font-size: 17px;
+  color: var(--muted);
+  margin-right: 8px;
+}
+.historia .progress {
+  flex: 1 1 auto;
+  min-width: 140px;
+  display: grid;
+  gap: 6px;
+}
+.historia .progress .track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--paper2);
+  overflow: hidden;
+}
+.historia .progress .fill {
+  height: 100%;
+  background: var(--money);
+}
+.historia .progress .label {
+  min-height: 1.5em;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Pie: acceso discreto al laboratorio técnico */
+.historia-footer {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 16px;
+}
+.historia-footer a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.historia-footer a:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historia *,
+  .historia *::before,
+  .historia *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .historia {
+    padding: 32px 24px;
+    height: auto;
+    min-height: 100vh;
+  }
+  .historia header {
+    flex-wrap: wrap;
+  }
+  .historia .stepper {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .historia h1 {
+    font-size: 40px;
+  }
+  .historia .datos .row,
+  .historia .playbar {
+    flex-wrap: wrap;
+  }
+}
