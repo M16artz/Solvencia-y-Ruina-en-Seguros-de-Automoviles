@@ -88,7 +88,7 @@ export default function ActuarialModel() {
           />
           <p className="panel-note">
             A = {fmt(config.data?.coeficiente_a, 6)}; B = {config.data?.exponente_b ?? '—'}.
-            Calibración provisional.
+            Calibración De Vylder (ruina última; ajuste potencial aproximado).
           </p>
         </Panel>
         <Panel

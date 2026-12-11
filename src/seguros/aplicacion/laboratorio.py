@@ -28,7 +28,7 @@ from seguros.infraestructura.exportadores import normalizar, metadatos
 
 RAIZ = Path(__file__).resolve().parents[3]
 ADVERTENCIAS = [
-    "Escenario sintético; calibración A/B provisional pendiente de ratificación.",
+    "Escenario sintético; parámetros A/B calibrados por De Vylder (ruina última, ajuste potencial aproximado; distinto del horizonte de 5 años).",
     "Capital óptimo conservador pendiente del módulo de análisis de Cael.",
     "Óptimo puntual restringido a la malla, con criterio vigente p <= umbral.",
     "Cero ruinas observadas no demuestra riesgo nulo.",
