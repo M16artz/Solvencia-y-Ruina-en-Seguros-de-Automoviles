@@ -1,0 +1,147 @@
+/* Paso 2 · 500 futuros (design/app-historia/02-mil-futuros.html): mosaico y "¿Cuándo quiebran?" a todo el ancho. */
+.historia .futuros-scene {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 72px;
+  align-items: center;
+}
+.historia .futuros-scene .scene-msg {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 20px;
+  color: var(--muted);
+}
+.historia .futuros-scene .scene-msg.err {
+  color: var(--danger);
+  font-weight: 700;
+}
+.historia .futuros-scene .mosaic-col {
+  display: grid;
+  gap: 10px;
+}
+.historia .futuros-scene .mosaic {
+  display: grid;
+  grid-template-columns: repeat(25, 12px);
+  gap: 4px;
+}
+.historia .futuros-scene .mosaic i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 2px solid var(--money-fill);
+  background: var(--money-soft);
+}
+.historia .futuros-scene .mosaic i.r {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .historia .futuros-scene .mosaic i {
+    transition:
+      background-color 200ms,
+      border-color 200ms;
+  }
+}
+.historia .futuros-scene .side {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+.historia .futuros-scene .grid-note {
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+.historia .futuros-scene .top {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.historia .futuros-scene .pct {
+  margin: 0;
+  flex: none;
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--danger);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.historia .futuros-scene .pct.ok {
+  color: var(--money);
+}
+.historia .futuros-scene .top-text {
+  display: grid;
+  gap: 8px;
+}
+.historia .futuros-scene .count {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.historia .futuros-scene .goal {
+  justify-self: start;
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 18px;
+}
+.historia .futuros-scene .goal.ok {
+  border-color: var(--money);
+  color: var(--money);
+}
+.historia .futuros-scene .legend {
+  margin: 0;
+  display: flex;
+  gap: 20px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.historia .futuros-scene .legend i {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  vertical-align: -2px;
+  margin-right: 8px;
+  border: 2px solid var(--money-fill);
+  background: var(--money-soft);
+}
+.historia .futuros-scene .legend i.r {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+.historia .futuros-scene .chart-title {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.historia .futuros-scene .chart-title span {
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--muted);
+}
+.historia .futuros-scene .when {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-story);
+  font-variant-numeric: tabular-nums;
+}
+.historia .futuros-scene .caption {
+  margin: 0;
+  font-size: 18px;
+}
+
+@media (max-width: 1100px) {
+  .historia .futuros-scene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}

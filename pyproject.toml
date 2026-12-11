@@ -5,6 +5,9 @@ build-backend = "setuptools.build_meta"
 name = "seguros-simulacion"
 version = "0.1.0"
 requires-python = ">=3.11"
+[project.optional-dependencies]
+api = ["fastapi==0.165.0", "pydantic==2.14.4", "uvicorn==0.55.0"]
+api-test = ["httpx==0.29.0", "pytest==9.2.0"]
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.pytest.ini_options]

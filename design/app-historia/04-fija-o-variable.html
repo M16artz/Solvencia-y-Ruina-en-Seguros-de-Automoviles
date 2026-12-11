@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Fija o variable? · Historia guiada</title>
+<style>
+  :root {
+    --paper: #f6f3ec; --paper2: #ece7db; --card: #fffdf8; --ink: #1d1f21; --muted: #4f5559; --line: #d9d2c3;
+    --money: #1d6b45; --money-fill: #2e8b5e; --money-soft: #dcefe3; --danger: #b3261e; --danger-soft: #f6dedb;
+    --fija: #1d1f21; --variable: #0f5f5a; --halo: #ffd54a; --pending: #8a5a00;
+    --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Inter, system-ui, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper); color: var(--ink); font: 400 20px/1.5 var(--font);
+    max-width: 1440px; height: 100vh; min-height: 900px; margin-inline: auto; padding: 72px;
+    display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); gap: 24px;
+  }
+  main { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); gap: 22px; min-height: 0; min-width: 0; }
+  .num, output, .big, .ticket b { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 7px var(--halo); border-radius: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Cabecera: anterior · pasos · siguiente */
+  header { display: flex; align-items: center; gap: 20px; }
+  header nav { flex: 1; }
+  .stepper { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 6px; }
+  .stepper a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 16px 5px 6px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: 18px; white-space: nowrap; }
+  .stepper a:hover { background: var(--paper2); color: var(--ink); }
+  .stepper .n { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; font-weight: 700; }
+  .stepper a[aria-current="step"] { background: var(--ink); color: var(--paper); font-weight: 700; }
+  .stepper a[aria-current="step"] .n { background: var(--halo); border-color: var(--halo); color: var(--ink); }
+
+  /* Pregunta */
+  h1 { margin: 0; font: 800 52px/1.08 var(--font); letter-spacing: -0.015em; }
+  .why { margin: 8px 0 0; font-size: 21px; color: var(--muted); max-width: 60ch; }
+
+  /* Botones */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 22px; border-radius: 999px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: 700 18px/1.2 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--paper2); }
+  .btn.primary { background: var(--money); border-color: var(--money); color: #fff; }
+  .btn.primary:hover { background: #17573a; }
+  .btn.dark { background: var(--ink); color: var(--paper); }
+  .btn.outline-primary { border-color: var(--money); color: var(--money); }
+  .btn.text { border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 4px; padding-inline: 10px; }
+  .btn.text:hover { background: var(--paper2); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+  .btn:disabled:hover { background: var(--card); }
+  .btn.text:disabled:hover { background: transparent; }
+  .chips { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chips span { display: flex; align-items: center; min-height: 48px; padding: 6px 18px; border: 2px solid var(--ink); border-radius: 999px; background: var(--card); font-weight: 700; font-size: 18px; }
+  .chips input:checked + span { background: var(--ink); color: var(--paper); }
+  .chips input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 7px var(--halo); }
+  .chips input:disabled + span { opacity: .5; cursor: not-allowed; }
+  .chips.sm span { min-height: 44px; padding: 4px 14px; font-size: 17px; }
+
+  /* Banda: con qué datos se simula */
+  .datos { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 12px 24px 14px; }
+  .datos h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .datos .head { display: flex; align-items: baseline; gap: 14px; min-height: 26px; margin-bottom: 6px; }
+  .datos .head .aside { margin-left: auto; font-size: 16px; color: var(--muted); }
+  .datos .row { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
+  .datos .row #apply { margin-left: auto; min-width: 210px; }
+  .msg.saved { color: var(--money); font-weight: 700; }
+  .btn.save { background: var(--money); border-color: var(--money); color: #fff; }
+  .btn.save:hover { background: #17573a; }
+  .btn.save:disabled { opacity: 1; background: var(--money-soft); border-color: var(--money-soft); color: var(--money); cursor: default; }
+  .btn.save:disabled:hover { background: var(--money-soft); }
+  .datos .static { font-size: 18px; }
+  .datos label.lbl, .datos .lbl { font-weight: 700; font-size: 18px; white-space: nowrap; }
+  .datos fieldset { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: 10px; }
+  .datos legend { float: left; font-weight: 700; font-size: 18px; margin-right: 10px; }
+  .datos .btn { min-height: 44px; padding: 6px 20px; }
+  .money-input { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
+  .money-input span { font-weight: 700; font-size: 20px; color: var(--muted); }
+  .money-input input { width: 7ch; border: 0; padding: 0; background: transparent; color: var(--ink); font: 700 20px var(--font); font-variant-numeric: tabular-nums; }
+  .money-input input:focus-visible { outline: none; box-shadow: none; }
+  .money-input:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 7px var(--halo); }
+  .money-input.invalid { border-color: var(--danger); }
+  .msg { margin: 0; font-size: 17px; color: var(--muted); }
+  .msg.err { color: var(--danger); font-weight: 700; }
+  .msg.pending { color: var(--pending); font-weight: 700; }
+
+  /* Barra de reproducción, siempre visible bajo la escena */
+  .playbar { display: flex; align-items: center; gap: 12px; min-height: 56px; padding-top: 10px; border-top: 2px solid var(--line); align-self: end; }
+  .playbar .play { min-width: 180px; }
+  .playbar > * { flex-shrink: 0; }
+  .playbar .chips { flex-wrap: nowrap; }
+  .playbar .progress { flex: 1 1 auto; min-width: 140px; }
+  .pair { display: inline-flex; }
+  .pair .btn:first-child { border-radius: 999px 0 0 999px; }
+  .pair .btn + .btn { border-radius: 0 999px 999px 0; margin-left: -2px; }
+  .playbar fieldset { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: 8px; }
+  .playbar legend { float: left; font-size: 17px; color: var(--muted); margin-right: 8px; }
+  .progress { flex: 1; min-width: 160px; display: grid; gap: 6px; }
+  .progress .track { height: 6px; border-radius: 3px; background: var(--paper2); overflow: hidden; }
+  .progress .fill { height: 100%; width: 0; background: var(--money); }
+  .progress .label { font-size: 17px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  @media (max-width: 1100px) {
+    body { padding: 32px 24px; gap: 24px; height: auto; min-height: 100vh; }
+    header { flex-wrap: wrap; }
+    .stepper { flex-wrap: wrap; justify-content: flex-start; }
+    h1 { font-size: 40px; }
+      }
+
+  .visual { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 56px; row-gap: 10px; align-content: start; min-height: 0; }
+  .visual svg { display: block; width: 100%; height: auto; }
+  .panel-head { margin: 0 0 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .panel-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  .count { font-size: 19px; font-weight: 700; color: var(--danger); font-variant-numeric: tabular-nums; }
+  .key { font-size: 16px; color: var(--muted); }
+  .key i { display: inline-block; width: 22px; height: 4px; vertical-align: middle; margin: 0 6px 0 12px; }
+  .caption { grid-column: 1 / -1; margin: 0; font-size: 17px; color: var(--muted); }
+  .result { border-top: 2px solid var(--line); padding-top: 8px; }
+  .result p { margin: 0; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .result b { font-size: 26px; }
+  .result b.fija { color: var(--fija); } .result b.variable { color: var(--variable); }
+  .result .running { color: var(--muted); font-weight: 700; font-size: 18px; }
+  .verdict { font-size: 19px !important; font-weight: 700; line-height: 1.3; }
+  .verdict b { font-size: inherit !important; color: var(--danger); }
+  .futuro { display: flex; align-items: center; gap: 10px; margin-left: 12px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <a class="btn" href="03-cuanto-capital.html" data-step="03-cuanto-capital.html" aria-label="Anterior: ¿Cuánto capital?">← Anterior</a>
+  <nav aria-label="Secciones de la historia">
+    <ol class="stepper">
+      <li><a href="01-un-futuro.html" data-step="01-un-futuro.html"><span class="n" aria-hidden="true">1</span><span><span class="sr-only">Sección 1 de 4: </span>Un futuro posible</span></a></li>
+      <li><a href="02-mil-futuros.html" data-step="02-mil-futuros.html"><span class="n" aria-hidden="true">2</span><span><span class="sr-only">Sección 2 de 4: </span>500 futuros</span></a></li>
+      <li><a href="03-cuanto-capital.html" data-step="03-cuanto-capital.html"><span class="n" aria-hidden="true">3</span><span><span class="sr-only">Sección 3 de 4: </span>¿Cuánto capital?</span></a></li>
+      <li><a href="04-fija-o-variable.html" data-step="04-fija-o-variable.html" aria-current="step"><span class="n" aria-hidden="true">4</span><span><span class="sr-only">Sección 4 de 4: </span>¿Fija o variable?</span></a></li>
+    </ol>
+  </nav>
+  <a class="btn dark" href="01-un-futuro.html" data-step="01-un-futuro.html">↺ Volver al inicio</a>
+</header>
+<main id="contenido">
+  <div class="question">
+    <h1>¿Qué forma de cobrar necesita menos capital?</h1>
+    <p class="why">Las dos primas con los mismos choques: así se ve por qué una aguanta más.</p>
+  </div>
+  <section class="datos" aria-label="Tu escenario: con qué datos se simula">
+    <div class="head"><h2>Tu escenario</h2><p class="msg" id="cap-msg" aria-live="polite">Entre $0 y $110.000</p><span class="aside">Datos de ejemplo generados en el navegador</span></div>
+    <div class="row">
+      <label class="lbl" for="cap">Dinero inicial</label>
+      <div class="money-input"><span aria-hidden="true">$</span><input id="cap" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="cap-msg"></div>
+      <span class="lbl">Prima</span><span class="static">las dos, comparadas</span>
+      <span class="futuro"><span class="lbl">Futuros</span><span class="num" id="batch-id">1 al 500</span><button type="button" class="btn" id="other">Otros 500</button></span>
+      <button type="button" class="btn save" id="apply" disabled>✓ Guardado</button>
+    </div>
+  </section>
+  <section class="visual" aria-label="Las dos primas con los mismos choques">
+    <div>
+      <div class="panel-head"><h2>Fija</h2><span class="count" id="c-fija" aria-hidden="true"></span></div>
+      <svg id="fan-fija" viewBox="0 0 390 210" role="img" aria-label="Abanico con prima fija: la caja de 60 futuros."></svg>
+    </div>
+    <div>
+      <div class="panel-head"><h2>Variable</h2><span class="count" id="c-variable" aria-hidden="true"></span></div>
+      <svg id="fan-variable" viewBox="0 0 390 210" role="img" aria-label="Abanico con prima variable: la caja de los mismos 60 futuros."></svg>
+    </div>
+    <div>
+      <div class="panel-head"><h2>Prima de cada año</h2><span class="key"><i style="background:#1d1f21"></i>fija<i style="background:#0f5f5a"></i>variable</span></div>
+      <svg id="prem" viewBox="0 0 390 210" role="img" aria-label="Prima cobrada cada año en el futuro destacado: la fija queda plana y la variable cambia según la caja."></svg>
+    </div>
+    <p class="caption num" id="caption"></p>
+    <div class="result" id="r-fija"></div>
+    <div class="result" id="r-variable"></div>
+    <div class="result" role="status"><p class="verdict num" id="verdict"></p></div>
+  </section>
+  <div class="playbar" role="group" aria-label="Reproducción">
+    <button type="button" class="btn primary play" id="pb-play">▶ Simular las dos</button>
+    <button type="button" class="btn text" id="pb-start">⏮ Desde el inicio</button>
+    <div class="pair" role="group" aria-label="Paso a paso">
+      <button type="button" class="btn" id="pb-prev" aria-label="Paso anterior: medio año o un capital">‹ Paso</button><button type="button" class="btn" id="pb-next" aria-label="Paso siguiente: medio año o un capital">Paso ›</button>
+    </div>
+    <button type="button" class="btn text" id="pb-end">Ver el final ⏭</button>
+    <fieldset><legend>Velocidad</legend><div class="chips sm">
+      <label><input type="radio" name="speed" value="1" checked><span>1×</span></label>
+      <label><input type="radio" name="speed" value="2"><span>2×</span></label>
+      <label><input type="radio" name="speed" value="4"><span>4×</span></label></div></fieldset>
+    <div class="progress" aria-hidden="true"><div class="track"><div class="fill" id="pb-fill"></div></div><div class="label" id="pb-label"></div></div>
+  </div>
+</main>
+<script>
+"use strict";
+/* Motor de ejemplo: los números se calculan aquí, en el navegador. */
+const SIM = (() => {
+  const M = 2147483647, LAM = 20, T = 5, THETA = 1500, PURE = 60000, LOAD = 0.2;
+  const A = 0.2 * Math.pow(50000, 1.25), B = -1.25;
+  function makeRng(seed) { let s = seed % M; if (s <= 0) s += M - 1; return () => { s = (s * 48271) % M; return s / M; }; }
+  const expo = (r, mean) => -mean * Math.log(1 - r());
+  function claimsPath(r) { const c = []; let t = 0; for (;;) { t += expo(r, 1 / LAM); if (t > T) break; c.push({ t, x: expo(r, THETA) + expo(r, THETA) }); } return c; }
+  function premium(policy, U) { if (policy === "fija") return PURE * (1 + LOAD); if (U <= 0) return 2 * PURE; return (1 + Math.min(A * Math.pow(U, B), 1)) * PURE; }
+  function run(claims, u, policy, keep) {
+    let U = u, t = 0, y = 0, rate = premium(policy, U), ruin = null, paid = 0, n = 0;
+    const pts = keep ? [{ t: 0, U }] : null, ev = [], rates = [rate];
+    for (const c of claims) {
+      while (Math.floor(c.t) > y) { U += rate * (y + 1 - t); t = y + 1; y++; if (pts) pts.push({ t, U }); rate = premium(policy, U); rates.push(rate); }
+      U += rate * (c.t - t); t = c.t;
+      if (pts) { pts.push({ t, U }); ev.push({ t, x: c.x }); }
+      U -= c.x; paid += c.x; n++;
+      if (pts) pts.push({ t, U });
+      if (U < 0) { ruin = t; break; }
+    }
+    if (ruin === null) { while (y < T) { U += rate * (y + 1 - t); t = y + 1; y++; if (pts) pts.push({ t, U }); if (y < T) { rate = premium(policy, U); rates.push(rate); } } }
+    const end = ruin === null ? T : ruin;
+    return { u, policy, ruin, end, finalU: U, pts, ev, paid, n, rates, premiums: U - u + paid };
+  }
+  function Uat(tr, t) {
+    const p = tr.pts; let lo = 0, hi = p.length - 1;
+    if (t >= p[hi].t) return p[hi].U;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (p[mid].t <= t) lo = mid; else hi = mid - 1; }
+    const a = p[lo], b = p[lo + 1]; if (!b || b.t === a.t) return a.U;
+    return a.U + (b.U - a.U) * (t - a.t) / (b.t - a.t);
+  }
+  // Un solo flujo desde la semilla 12345: la tanda k son los futuros 500(k-1)+1 … 500k.
+  const rng = makeRng(12345), blocks = [];
+  function batch(k) { while (blocks.length < k) { const b = []; for (let i = 0; i < 500; i++) b.push(claimsPath(rng)); blocks.push(b); } return blocks[k - 1]; }
+  const CAPS = Array.from({ length: 12 }, (_, i) => i * 10000);
+  function curve(k, policy) { const P = batch(k); return CAPS.map(u => { let r = 0; for (const c of P) if (run(c, u, policy, false).ruin !== null) r++; return r; }); }
+  function minCapital(k, policy) { const c = curve(k, policy); const i = c.findIndex(r => r / 500 <= 0.05); return i < 0 ? null : { u: CAPS[i], ruined: c[i] }; }
+  // Prima promedio cobrada por año: total de primas cobradas / años en operación (hasta quebrar o 5 años).
+  function avgPremium(k, u, policy) { let prem = 0, yrs = 0; for (const c of batch(k)) { const R = run(c, u, policy, false); prem += R.premiums; yrs += R.end; } return prem / yrs; }
+  return { T, CAPS, run, Uat, batch, curve, minCapital, avgPremium };
+})();
+const money = v => (v < 0 ? "−" : "") + "$" + Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const thousands = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const dec1 = v => v.toFixed(1).replace(".", ",");
+const SVGNS = "http://www.w3.org/2000/svg";
+const FONT = "Atkinson Hyperlegible Next, Atkinson Hyperlegible, Inter, system-ui, sans-serif";
+const el = (name, attrs, parent) => { const n = document.createElementNS(SVGNS, name); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+const txt = (parent, attrs, s) => { const n = el("text", Object.assign({ "font-family": FONT, style: "font-variant-numeric: tabular-nums" }, attrs), parent); n.textContent = s; return n; };
+const $ = id => document.getElementById(id);
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Prima y capital viajan entre secciones en la URL (?prima=fija&capital=20000). Se aceptan prima fija/variable y capital entero de 0 a 110.000. */
+const FLOW = (() => {
+  const q = new URLSearchParams(location.search);
+  const prima = q.get("prima") === "variable" ? "variable" : "fija";
+  const c = q.has("capital") ? Number(q.get("capital")) : NaN;
+  const capital = Number.isInteger(c) && c >= 0 && c <= 110000 ? c : 20000;
+  function sync(p, cap) {
+    const qs = `?prima=${p}&capital=${cap}`;
+    document.querySelectorAll("a[data-step]").forEach(a => { a.href = a.dataset.step + qs; });
+    if (location.search !== qs) history.replaceState(null, "", qs);
+  }
+  return { prima, capital, sync };
+})();
+const CAP_MAX = 110000;
+function parseMoney(raw) {
+  const s = raw.trim().replace(/^\$/, "").replace(/\s/g, "");
+  if (s === "") return { error: "Escribe un monto, por ejemplo 25.000." };
+  if (!/^(\d{1,3}(\.\d{3})+|\d+)$/.test(s)) return { error: "Usa solo números, sin centavos (por ejemplo 25.000)." };
+  const v = Number(s.replace(/\./g, ""));
+  if (v > CAP_MAX) return { error: "El máximo es $110.000." };
+  return { value: v };
+}
+/* Tu escenario: se edita libremente y solo cambia la simulación al aplicar (botón o Enter). */
+function Scenario(onApply) {
+  const input = $("cap"), box = input.parentElement, msg = $("cap-msg"), btn = $("apply"), pols = [...document.querySelectorAll("input[name=pol]")];
+  const applied = { capital: FLOW.capital, prima: FLOW.prima };
+  input.value = thousands(applied.capital);
+  pols.forEach(r => { r.checked = r.value === applied.prima; });
+  function read() {
+    const r = parseMoney(input.value), pol = pols.length ? pols.find(x => x.checked).value : applied.prima;
+    return { error: r.error, capital: r.value, prima: pol };
+  }
+  function refresh(showError) {
+    const p = read(), dirty = !p.error && (p.capital !== applied.capital || p.prima !== applied.prima);
+    btn.disabled = !dirty; btn.textContent = dirty ? "Guardar cambios" : "✓ Guardado";
+    const bad = p.error && (showError || box.classList.contains("invalid"));
+    box.classList.toggle("invalid", !!bad); if (bad) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+    msg.className = "msg" + (bad ? " err" : dirty ? " pending" : "");
+    msg.textContent = bad ? p.error : dirty ? "Cambios sin guardar" : "Entre $0 y $110.000";
+  }
+  function apply() {
+    const p = read();
+    if (p.error) { refresh(true); input.focus(); return; }
+    applied.capital = p.capital; applied.prima = p.prima; input.value = thousands(p.capital);
+    FLOW.sync(applied.prima, applied.capital); refresh(false); msg.className = "msg saved"; msg.textContent = "Cambios guardados: simulando de nuevo"; onApply({ ...applied });
+  }
+  input.addEventListener("input", () => refresh(false));
+  input.addEventListener("blur", () => { const p = read(); if (p.error) refresh(true); else { input.value = thousands(p.capital); refresh(false); } });
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); apply(); } });
+  pols.forEach(r => r.addEventListener("change", () => refresh(false)));
+  btn.addEventListener("click", apply);
+  FLOW.sync(applied.prima, applied.capital); refresh(false);
+  return {
+    get: () => ({ ...applied }),
+    // aplica un capital elegido desde la escena (por ejemplo, una barra)
+    setCapital(u) { input.value = thousands(u); applied.capital = u; FLOW.sync(applied.prima, applied.capital); refresh(false); msg.className = "msg saved"; msg.textContent = "Cambios guardados: simulando de nuevo"; onApply({ ...applied }); }
+  };
+}
+/* Barra de reproducción */
+function Playbar(h) {
+  $("pb-play").addEventListener("click", h.toggle);
+  $("pb-start").addEventListener("click", h.start);
+  $("pb-prev").addEventListener("click", h.prev);
+  $("pb-next").addEventListener("click", h.next);
+  $("pb-end").addEventListener("click", h.end);
+  document.querySelectorAll("input[name=speed]").forEach(r => r.addEventListener("change", () => h.speed(+r.value)));
+  if (reduce) { $("pb-play").disabled = true; $("pb-play").textContent = "Sin animación"; $("pb-play").title = "Movimiento reducido: avanza paso a paso"; document.querySelectorAll("input[name=speed]").forEach(r => { r.disabled = true; }); }
+  return {
+    update({ playing, playLabel, frac, label, atStart, atEnd }) {
+      if (!reduce) $("pb-play").textContent = playing ? "❚❚ Pausa" : playLabel;
+      $("pb-fill").style.width = (Math.max(0, Math.min(1, frac)) * 100).toFixed(1) + "%";
+      $("pb-label").textContent = label;
+      $("pb-start").disabled = atStart; $("pb-prev").disabled = atStart;
+      $("pb-next").disabled = atEnd; $("pb-end").disabled = atEnd;
+    }
+  };
+}
+/* Abanico: la caja de varios futuros en el tiempo; verde si aguanta, roja si toca $0. */
+function Fan(svg, W, H, yMin, yMax) {
+  const L = 84, R = 12, T = 12, B = 30;
+  const x = t => L + t / SIM.T * (W - L - R);
+  const y = v => T + (yMax - Math.max(yMin, Math.min(yMax, v))) / (yMax - yMin) * (H - T - B);
+  for (let k = 0; k <= 5; k++) txt(svg, { x: x(k), y: H - 6, "font-size": 15, fill: "#4f5559", "text-anchor": k === 0 ? "start" : k === 5 ? "end" : "middle" }, k === 5 ? "5 años" : String(k));
+  for (let v = 100000; v <= yMax; v += 100000) { el("line", { x1: x(0), x2: x(5), y1: y(v), y2: y(v), stroke: "#e2dccd" }, svg); txt(svg, { x: L - 10, y: y(v) + 5, "font-size": 15, fill: "#4f5559", "text-anchor": "end" }, money(v)); }
+  const layer = el("g", {}, svg);
+  el("line", { x1: x(0), x2: x(5), y1: y(0), y2: y(0), stroke: "#b3261e", "stroke-width": 2.5 }, svg);
+  txt(svg, { x: L - 10, y: y(0) + 5, "font-size": 15, "font-weight": 700, fill: "#b3261e", "text-anchor": "end" }, "$0");
+  const top = el("g", {}, svg);
+  let items = [];
+  function set(trs, hiIndex) {
+    layer.textContent = ""; top.textContent = "";
+    items = trs.map((tr, i) => {
+      const isHi = i === hiIndex, g = isHi ? top : layer;
+      const P = tr.pts.map(p => [x(p.t), y(p.U), p.t]);
+      const line = el("polyline", { fill: "none", "stroke-width": isHi ? 3.5 : 1.5, "stroke-opacity": isHi ? 1 : 0.6, "stroke-linejoin": "round" }, g);
+      const dot = el("circle", { r: isHi ? 7 : 4, fill: "#b3261e", stroke: isHi ? "#1d1f21" : "none", "stroke-width": 2, visibility: "hidden" }, g);
+      if (tr.ruin !== null) { dot.setAttribute("cx", x(tr.ruin)); dot.setAttribute("cy", y(Math.max(0, yMin))); }
+      return { tr, P, line, dot, isHi };
+    });
+  }
+  function update(t) {
+    let ruined = 0;
+    for (const it of items) {
+      const tt = Math.min(t, it.tr.end), out = [];
+      for (const p of it.P) { if (p[2] > tt) break; out.push(p[0].toFixed(1) + "," + p[1].toFixed(1)); }
+      out.push(x(tt).toFixed(1) + "," + y(SIM.Uat(it.tr, tt)).toFixed(1));
+      it.line.setAttribute("points", out.join(" "));
+      const dead = it.tr.ruin !== null && t >= it.tr.ruin; if (dead) ruined++;
+      it.line.setAttribute("stroke", it.isHi ? "#1d1f21" : dead ? "#b3261e" : "#2e8b5e");
+      it.dot.setAttribute("visibility", dead ? "visible" : "hidden");
+    }
+    return ruined;
+  }
+  return { x, y, set, update };
+}
+const POLS = ["fija", "variable"], NAME = { fija: "fija", variable: "variable" };
+const YEAR_SECONDS = 1.2, CHUNK = { 1: 10, 2: 25, 4: 60 }, FAN_N = 60, HI = 24; // HI: futuro nº 25 de la tanda
+const state = { batch: 1, capital: FLOW.capital, speed: 1, p: 0, playing: false, ruinT: {} };
+const per100 = r => { const v = r / 5; return v < 10 && v !== Math.round(v) ? dec1(v) : String(Math.round(v)); };
+const fans = { fija: Fan($("fan-fija"), 390, 210, -20000, 200000), variable: Fan($("fan-variable"), 390, 210, -20000, 200000) };
+let hiTr = {};
+
+/* Prima de cada año en el futuro destacado */
+const prem = $("prem");
+const PX0 = 84, PX1 = 378, PT = 14, PB = 180, P_MIN = 60000, P_MAX = 125000;
+const px = t => PX0 + t / SIM.T * (PX1 - PX0), py = v => PB - (v - P_MIN) / (P_MAX - P_MIN) * (PB - PT);
+for (const v of [72000, 120000]) { el("line", { x1: PX0, x2: PX1, y1: py(v), y2: py(v), stroke: "#e2dccd" }, prem); txt(prem, { x: PX0 - 10, y: py(v) + 5, "font-size": 15, fill: "#4f5559", "text-anchor": "end" }, money(v)); }
+for (let k = 0; k <= 5; k++) txt(prem, { x: px(k), y: 204, "font-size": 15, fill: "#4f5559", "text-anchor": k === 0 ? "start" : k === 5 ? "end" : "middle" }, k === 5 ? "5 años" : String(k));
+const premLines = { fija: el("polyline", { fill: "none", stroke: "#1d1f21", "stroke-width": 3 }, prem), variable: el("polyline", { fill: "none", stroke: "#0f5f5a", "stroke-width": 3.5 }, prem) };
+const raise = el("g", { visibility: "hidden" }, prem);
+const raiseLead = el("line", { stroke: "#0f5f5a", "stroke-width": 1.5, "stroke-dasharray": "3 3" }, raise);
+const raiseDot = el("circle", { r: 7, fill: "#fffdf8", stroke: "#0f5f5a", "stroke-width": 3 }, raise);
+const raiseTxt = txt(raise, { "font-size": 15, "font-weight": 700, fill: "#0f5f5a" }, "");
+let raiseAt = null;
+function premSteps(tr, t) {
+  const pts = [], end = Math.min(t, tr.end);
+  for (let k = 0; k < tr.rates.length && k <= end; k++) { const r = tr.rates[k]; pts.push(px(k) + "," + py(r), px(Math.min(k + 1, end)) + "," + py(r)); }
+  return pts.join(" ");
+}
+function setupPrem() {
+  const v = hiTr.variable.rates; raiseAt = null; let best = 0;
+  for (let k = 1; k < v.length; k++) if (v[k] - v[k - 1] > best) { best = v[k] - v[k - 1]; raiseAt = k; }
+  if (raiseAt !== null) {
+    raiseDot.setAttribute("cx", px(raiseAt)); raiseDot.setAttribute("cy", py(v[raiseAt]));
+    const lx = Math.max(PX0 + 120, Math.min(PX1 - 120, px(raiseAt))), ly = PT + 22; // rótulo arriba, con guía hasta el punto
+    raiseTxt.setAttribute("x", lx); raiseTxt.setAttribute("y", ly); raiseTxt.setAttribute("text-anchor", "middle");
+    raiseLead.setAttribute("x1", px(raiseAt)); raiseLead.setAttribute("x2", px(raiseAt)); raiseLead.setAttribute("y1", ly + 6); raiseLead.setAttribute("y2", py(v[raiseAt]) - 8);
+    raiseTxt.textContent = `sube a ${money(v[raiseAt])} tras un mal año`;
+  }
+}
+function drawPrem(t) {
+  for (const p of POLS) premLines[p].setAttribute("points", premSteps(hiTr[p], t));
+  raise.setAttribute("visibility", raiseAt !== null && t >= raiseAt ? "visible" : "hidden");
+}
+
+/* Fase 1: los mismos futuros con las dos primas */
+function setupFans() {
+  const P = SIM.batch(state.batch);
+  for (const p of POLS) {
+    state.ruinT[p] = P.map(c => SIM.run(c, state.capital, p, false).ruin);
+    const trs = P.slice(0, FAN_N).map(c => SIM.run(c, state.capital, p, true));
+    hiTr[p] = trs[HI]; fans[p].set(trs, HI);
+  }
+  setupPrem();
+  const n = (state.batch - 1) * 500 + HI + 1, f = hiTr.fija, v = hiTr.variable;
+  const say = tr => tr.ruin !== null ? `quiebra en el año ${dec1(tr.ruin)}` : "aguanta los 5 años";
+  $("caption").textContent = `${FAN_N} de los 500 futuros con ${money(state.capital)}. En negro, el nº ${n}: con fija ${say(f)}; con variable ${say(v)}.`;
+}
+function drawFans(t) {
+  for (const p of POLS) {
+    fans[p].update(t);
+    let k = 0; for (const r of state.ruinT[p]) if (r !== null && r <= t) k++;
+    $("c-" + p).textContent = `quiebran ${per100(k)} de cada 100`;
+  }
+  drawPrem(t);
+}
+
+
+/* Línea de tiempo: p de 0 a 10 = cinco años en medios años; después, un paso por capital probado (las dos primas a la vez). */
+const found = {}, avg = {};
+function setupSearch() {
+  for (const pol of POLS) { const m = SIM.minCapital(state.batch, pol); found[pol] = m ? { u: m.u, ruined: m.ruined, i: SIM.CAPS.indexOf(m.u) } : null; }
+  for (const pol of POLS) avg[pol] = found[pol] ? SIM.avgPremium(state.batch, found[pol].u, pol) : null;
+  const last = Math.max(...POLS.map(pol => found[pol] ? found[pol].i : 11));
+  state.end = 10 + last + 1;
+}
+const curveCache = new Map();
+function partial(pol, i, n) { // quiebras entre los n primeros futuros con el capital i
+  const key = `${state.batch}|${pol}|${i}`;
+  if (!curveCache.has(key)) { const P = SIM.batch(state.batch), f = new Uint16Array(501); for (let k = 0; k < 500; k++) f[k + 1] = f[k] + (SIM.run(P[k], SIM.CAPS[i], pol, false).ruin !== null ? 1 : 0); curveCache.set(key, f); }
+  return curveCache.get(key)[n];
+}
+function render() {
+  const p = state.p, t = Math.min(SIM.T, p / 2), q = Math.max(0, p - 10), full = Math.floor(q + 1e-9), frac = q - full;
+  drawFans(t);
+  for (const pol of POLS) {
+    const box = $("r-" + pol), f = found[pol], known = f ? q >= f.i + 1 - 1e-9 : q >= 12 - 1e-9;
+    if (known) box.innerHTML = f ? `<p>Necesita <b class="${pol}">${money(f.u)}</b> · cobra ${money(avg[pol])}/año</p>` : `<p>Necesita <b class="${pol}">más de $110.000</b></p>`;
+    else if (p > 10) { const i = Math.min(11, full), n = frac > 1e-6 ? Math.round(frac * 500) : 500, idx = frac > 1e-6 ? i : Math.max(0, i - 1);
+      box.innerHTML = `<p class="running">Probando ${money(SIM.CAPS[idx])}: ${partial(pol, idx, n)} de ${n} quiebran</p>`; }
+    else box.innerHTML = "";
+  }
+  const vb = $("verdict"), done = p >= state.end - 1e-9, f = found.fija, v = found.variable;
+  vb.innerHTML = "";
+  if (!done) vb.textContent = p > 0 ? "Al terminar: capital y costo de cada una." : "Pulsa «Simular las dos» para comparar.";
+  else if (f && v) {
+    const dc = f.u - v.u, dp = avg.variable - avg.fija, less = dc >= 0 ? "variable" : "fija";
+    vb.append(dc === 0 ? "Las dos necesitan el mismo capital" : `La ${less} necesita ${money(Math.abs(dc))} menos de capital`);
+    const b = document.createElement("b"); b.textContent = `${money(Math.abs(dp))} ${dp >= 0 ? "más" : "menos"}`;
+    vb.append(", pero cobra ", b, " por año.");
+  } else vb.textContent = "Una de las primas no llega a la meta con $110.000 o menos.";
+  const label = p <= 10 ? `Año ${dec1(t)} de 5` : done ? "Listo" : `Capital ${Math.min(12, full + (frac > 1e-6 ? 1 : 0))} de ${state.end - 10}`;
+  bar.update({ playing: state.playing, playLabel: done ? "↺ Simular otra vez" : p > 0 ? "▶ Continuar" : "▶ Simular las dos",
+    frac: p / state.end, label, atStart: p <= 0, atEnd: done });
+}
+let last = 0;
+function frame(now) {
+  if (!state.playing) return;
+  const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
+  state.p = state.p < 10 ? Math.min(10, state.p + dt * state.speed / YEAR_SECONDS * 2) : Math.min(state.end, state.p + CHUNK[state.speed] / 500);
+  if (state.p >= state.end) state.playing = false;
+  render(); if (state.playing) requestAnimationFrame(frame);
+}
+function play() { if (reduce) return; if (state.p >= state.end) state.p = 0; state.playing = true; last = performance.now(); render(); requestAnimationFrame(frame); }
+const bar = Playbar({
+  toggle: () => { if (state.playing) { state.playing = false; render(); } else play(); },
+  start: () => { state.playing = false; state.p = 0; render(); },
+  prev: () => { state.playing = false; state.p = Math.max(0, Math.ceil(state.p - 1e-9) - 1); render(); },
+  next: () => { state.playing = false; state.p = Math.min(state.end, Math.floor(state.p + 1e-9) + 1); render(); },
+  end: () => { state.playing = false; state.p = state.end; render(); },
+  speed: v => { state.speed = v; }
+});
+// el capital solo cambia los abanicos; el capital mínimo de cada prima no depende de él
+Scenario(a => { state.capital = a.capital; setupFans(); render(); });
+$("other").addEventListener("click", () => { state.batch++; $("batch-id").textContent = `${(state.batch - 1) * 500 + 1} al ${state.batch * 500}`; state.playing = false; setupFans(); setupSearch(); state.p = reduce ? state.end : 0; render(); });
+setupFans(); setupSearch();
+state.p = reduce ? state.end : 0;
+render();
+</script>
+</body>
+</html>

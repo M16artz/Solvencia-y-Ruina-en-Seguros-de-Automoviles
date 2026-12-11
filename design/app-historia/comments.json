@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "qgdwvgnw",
+      "file": "01-un-futuro.html",
+      "selector": "#cap",
+      "excerpt": "$0$10.000$20.000$30.000$40.000$50.000$60.000$70.000$80.000$90.000$100.000$110.000",
+      "comment": "poder tipear mejor, con lo mismo de dinero, pero tipear",
+      "createdAt": "2026-12-10T02:16:23.138Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T02:18:05.260Z",
+      "resolvedAt": "2026-12-10T02:30:58.114Z",
+      "resolution": "Capital ahora se tipea: campo con $ y miles, rango $0–$110.000 con mensaje de error, Enter aplica; atajos $10k/$20k/$40k; igual en los 4 pasos."
+    },
+    {
+      "id": "meblew0j",
+      "file": "01-un-futuro.html",
+      "selector": "body > footer > details:nth-of-type(1) > div > div:nth-of-type(1)",
+      "excerpt": "Reproducción Siguiente choque Ver el final Desde el inicio",
+      "comment": "ordenaro los botones darle jerarquia",
+      "createdAt": "2026-12-10T02:16:32.125Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T02:18:05.260Z",
+      "resolvedAt": "2026-12-10T02:30:58.125Z",
+      "resolution": "Más controles con jerarquía: Reproducir/Pausar primario; fila en orden temporal ⏮ Inicio · ‹ Choque anterior | Siguiente choque › · Final ⏭; Velocidad; grupo Escenario separado."
+    },
+    {
+      "id": "j3v8kdbe",
+      "file": "01-un-futuro.html",
+      "selector": "body > footer > details:nth-of-type(1) > div",
+      "excerpt": "Reproducción Siguiente choque Ver el final Desde el inicio Velocidad 1× 2× 4× Capital inicial Prima Fija Variable Futuro nº 25 de 500 Otro futuro",
+      "comment": "no hay boton para volver",
+      "createdAt": "2026-12-10T02:16:56.927Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T02:18:05.260Z",
+      "resolvedAt": "2026-12-10T02:30:58.134Z",
+      "resolution": "Agregado ‹ Choque anterior: retrocede un reclamo y recalcula caja, lista, gráfico y choques; deshabilitado en el año 0."
+    },
+    {
+      "id": "jq94q9ws",
+      "file": "01-un-futuro.html",
+      "selector": "body",
+      "excerpt": "1 Sección 1 de 4: Un futuro posible 2 Sección 2 de 4: 500 futuros 3 Sección 3 de 4: ¿Cuánto capital? 4 Sección 4 de 4: ¿Fija o variable? ¿Con cuánto capital debe arrancar para quebrar en 5 % de los futuros o menos? Esta es la respuesta a la pregunta del proyecto. 50 %100 %0102030405060708090100110Ca",
+      "comment": "esta no la entiendo muy bien",
+      "createdAt": "2026-12-10T02:17:53.648Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T02:18:05.260Z",
+      "resolvedAt": "2026-12-10T02:30:58.139Z",
+      "resolution": "Aplicado en el paso 3 (el texto citado era de esa pantalla): título simple, meta \"5 de cada 100\", guía de lectura, barreras No alcanza/Cumple, y simulación en vivo con abanico de trayectorias."
+    },
+    {
+      "id": "6w54vsei",
+      "file": "01-un-futuro.html",
+      "selector": "body > footer > details:nth-of-type(1) > div",
+      "excerpt": "REPRODUCCIÓN ▶ Ver los cinco años ⏮ Desde el inicio ‹ Choque anterior Siguiente choque › Ver el final ⏭ Velocidad 1× 2× 4× ESCENARIO Capital inicial $ $10.000 $20.000 $40.000 Entre $0 y $110.000. Escribe el monto y pulsa Enter. Prima Fija Variable Futuro nº 25 de 500 Otro futuro",
+      "comment": "no hay boton para guardar",
+      "createdAt": "2026-12-10T02:32:18.366Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T02:36:08.966Z",
+      "resolvedAt": "2026-12-10T02:48:42.400Z",
+      "resolution": "Botón \"Aplicar y simular\" en la banda \"Tu escenario\": se activa con cambios sin aplicar (aviso visible); Enter también aplica."
+    },
+    {
+      "id": "zdd7bcs6",
+      "file": "01-un-futuro.html",
+      "selector": "body > footer > details:nth-of-type(1) > div > div:nth-of-type(1)",
+      "excerpt": "REPRODUCCIÓN ▶ Ver los cinco años ⏮ Desde el inicio ‹ Choque anterior Siguiente choque › Ver el final ⏭ Velocidad 1× 2× 4×",
+      "comment": "para que mne sirve ver anterior o siguiente si el modal lo tapa. no le veo sentido",
+      "createdAt": "2026-12-10T02:32:46.438Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T02:36:08.966Z",
+      "resolvedAt": "2026-12-10T02:48:42.406Z",
+      "resolution": "Se eliminó el panel flotante; la reproducción es una barra fija bajo la escena (▶ · Inicio · ‹ | › · Final · velocidad · progreso) que nunca la tapa."
+    },
+    {
+      "id": "yjckti3u",
+      "file": "01-un-futuro.html",
+      "selector": "body > footer > details:nth-of-type(1) > div",
+      "excerpt": "REPRODUCCIÓN ▶ Ver los cinco años ⏮ Desde el inicio ‹ Choque anterior Siguiente choque › Ver el final ⏭ Velocidad 1× 2× 4× ESCENARIO Capital inicial $ $10.000 $20.000 $40.000 Entre $0 y $110.000. Escribe el monto y pulsa Enter. Prima Fija Variable Futuro nº 25 de 500 Otro futuro",
+      "comment": "sigo sin ver el boton para salir del modal",
+      "createdAt": "2026-12-10T02:34:42.650Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T02:36:08.966Z",
+      "resolvedAt": "2026-12-10T02:48:42.416Z",
+      "resolution": "Ya no hay modales ni desplegables en ninguna pantalla; todo queda visible, no hace falta salir de nada."
+    },
+    {
+      "id": "8ced19zt",
+      "file": "01-un-futuro.html",
+      "selector": "body",
+      "excerpt": "1 Sección 1 de 4: Un futuro posible 2 Sección 2 de 4: 500 futuros 3 Sección 3 de 4: ¿Cuánto capital? 4 Sección 4 de 4: ¿Fija o variable? ¿Qué forma de cobrar necesita menos capital? Las dos primas con los mismos choques: así se ve por qué una aguanta más. ↺ Simular otra vez Fija quiebran 84 de cada",
+      "comment": "abria que todas las pantallas mostrar con que data se simula, porque asi queda muy a adivinar eso",
+      "createdAt": "2026-12-10T02:36:07.489Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T02:36:08.966Z",
+      "resolvedAt": "2026-12-10T02:48:42.423Z",
+      "resolution": "Las 4 pantallas muestran la banda \"Con qué datos se simula\": escenario editable + datos fijos del modelo (choques/año, costo medio, primas, años, futuros, semilla)."
+    },
+    {
+      "id": "rfz2yy05",
+      "file": "01-un-futuro.html",
+      "selector": "#contenido > section:nth-of-type(1) > div:nth-of-type(2) > div > h2",
+      "excerpt": "DATOS FIJOS DEL MODELO",
+      "comment": "quita esta seccion, solo maten lo del escenario",
+      "createdAt": "2026-12-10T03:08:52.613Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T03:09:55.677Z",
+      "resolvedAt": "2026-12-10T03:14:17.469Z",
+      "resolution": "Quitado \"Datos fijos del modelo\" en las 4 pantallas; la banda solo muestra \"Tu escenario\" en una fila y el espacio liberado agrandó los gráficos."
+    },
+    {
+      "id": "swgu0f08",
+      "file": "01-un-futuro.html",
+      "selector": "#contenido > section:nth-of-type(2)",
+      "excerpt": "Cuántas aseguradoras quiebran 27 de 500 quiebran 5,4 % ✗ No cumple la meta: 5 % o menos Sigue en pie Quebró",
+      "comment": "hay espacio sin usar a la derecha",
+      "createdAt": "2026-12-10T03:09:17.658Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T03:09:55.677Z",
+      "resolvedAt": "2026-12-10T03:14:17.475Z",
+      "resolution": "Paso 2 usa todo el ancho: mosaico a la izquierda; a la derecha el contador y un gráfico en vivo \"¿Cuándo quiebran?\" con meta 5 % y frase calculada."
+    },
+    {
+      "id": "ulrllx1a",
+      "file": "01-un-futuro.html",
+      "selector": "#contenido > section:nth-of-type(1) > div:nth-of-type(2)",
+      "excerpt": "Dinero inicial $ Prima Fija Variable Futuro nº 26 Otro futuro Aplicar y simular",
+      "comment": "en el boton de aplicar y eso, se como que si n funcionar, mas bein seria un guardar cambios.",
+      "createdAt": "2026-12-10T03:29:31.692Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T03:30:14.842Z",
+      "resolvedAt": "2026-12-10T03:30:46.887Z",
+      "resolution": "Botón renombrado a \"Guardar cambios\" (verde lleno cuando hay cambios); sin cambios muestra \"✓ Guardado\" en verde suave en vez de verse apagado; al guardar avisa \"Cambios guardados\". En las 4 pantallas."
+    }
+  ]
+}

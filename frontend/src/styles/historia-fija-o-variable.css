@@ -1,0 +1,125 @@
+/* Paso 4 ¿Fija o variable? (design/app-historia/04-fija-o-variable.html). */
+.historia .scene.fov {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 56px;
+  row-gap: 10px;
+  align-content: start;
+}
+.historia .fov svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font, inherit);
+  font-variant-numeric: tabular-nums;
+}
+.historia .fov .panel-head {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.historia .fov .panel-head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.historia .fov .fov-tag {
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--halo);
+  font-size: 15px;
+  font-weight: 700;
+}
+.historia .fov .fov-panel.is-scenario .panel-head h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--halo);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+.historia .fov .count {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--danger);
+  font-variant-numeric: tabular-nums;
+}
+.historia .fov .key {
+  font-size: 16px;
+  color: var(--muted);
+}
+.historia .fov .key i {
+  display: inline-block;
+  width: 22px;
+  height: 4px;
+  vertical-align: middle;
+  margin: 0 6px 0 12px;
+}
+.historia .fov .key i.fija {
+  background: var(--fija);
+}
+.historia .fov .key i.variable {
+  background: var(--variable);
+}
+.historia .fov .fov-psi {
+  margin: 4px 0 0;
+  font-size: 17px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.historia .fov .fov-state {
+  margin: 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+.historia .fov .fov-state.err {
+  color: var(--danger);
+  font-weight: 700;
+}
+.historia .fov .caption {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.historia .fov .result {
+  border-top: 2px solid var(--line);
+  padding-top: 8px;
+}
+.historia .fov .result p {
+  margin: 0;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.historia .fov .result b {
+  font-size: 26px;
+}
+.historia .fov .result b.fija {
+  color: var(--fija);
+}
+.historia .fov .result b.variable {
+  color: var(--variable);
+}
+.historia .fov .result .running {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 18px;
+}
+.historia .fov .result .verdict {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.historia .fov .result .verdict b {
+  font-size: inherit;
+  color: var(--danger);
+}
+@media (max-width: 1100px) {
+  .historia .scene.fov {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
