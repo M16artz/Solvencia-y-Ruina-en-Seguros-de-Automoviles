@@ -2,7 +2,7 @@
 
 - Parámetros: ver config/oficial.json; dev solo cambia N.
 - Escenario sintético: 20 siniestros/año, Gamma(2,1500 USD), prima pura 60000 USD/año, fija 72000 USD/año.
-- B=-1.25; A=0.2*50000**1.25. Calibración de referencia provisional, no De Vylder.
+- A y B calibrados mediante aproximación de De Vylder (ruina última \(\psi^*_\infty = 0.05\) sobre la malla positiva `10000..110000` USD, ajuste log-log aproximado): \(A \approx 32874.606025\), \(B \approx -1.136498\) (`python main.py calibrar-de-vylder`). Sustituye la referencia provisional anterior (\(B = -1.25\), \(A = 0.2 \cdot 50000^{1.25}\)).
 - Malla: 0 a 110000 USD cada 10000; ampliar/refinar tras piloto si hace falta.
 - Continuar hasta T tras primera ruina; reserva <=0 satura recargo variable a 1. Ruina estrictamente negativa.
 - Empate siniestro/cambio anual: procesar siniestro primero y luego recalcular prima (excepto en T, donde termina).

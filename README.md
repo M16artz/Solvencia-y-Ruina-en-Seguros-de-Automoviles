@@ -1,6 +1,6 @@
 # Simulación Monte Carlo de ruina en seguros
 
-Python 3.11+. Simulador Cramér–Lundberg con primas fijas y variables. Los escenarios son sintéticos y A/B mantienen la calibración provisional de [decisiones H0](docs/decisiones_h0.md).
+Python 3.11+. Simulador Cramér–Lundberg con primas fijas y variables. Los escenarios son sintéticos y los parámetros A/B de la prima variable se calibran mediante la aproximación de De Vylder (`python main.py calibrar-de-vylder`, ruina última sobre la malla positiva; distinto del horizonte empírico de 5 años).
 
 La CLI en `presentacion` invoca los casos de uso de `aplicacion`, que coordinan los contratos de dominio, aleatoriedad, distribuciones, simulación y experimentación. `infraestructura` carga configuraciones y exporta resultados; `presentacion/graficas.py` dibuja los datos ya calculados. Ninguna fórmula estadística se implementa en consola o gráficas. El análisis disponible de Cael sigue dentro de `experimentacion/barrido.py`.
 
