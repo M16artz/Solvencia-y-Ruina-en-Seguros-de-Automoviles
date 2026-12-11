@@ -153,3 +153,108 @@ def ejemplos(c,salida, *, configuracion=None, tipo_ejecucion="piloto"):
     guardar_json(salida/"tablas/trayectorias.json",dict(metadatos=datos,series=series))
     guardar_csv(salida/"tablas/trayectorias.csv", [dict(politica=nombre, tiempo=punto.tiempo, reserva=punto.reserva, evento=punto.evento, tasa_prima=punto.tasa_prima) for nombre, puntos in series for punto in puntos])
     return series
+
+
+def _comparar_con_barrido(resultado_calibracion, barrido_path):
+    import json
+
+    ruta = Path(barrido_path)
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    resultados_barrido = datos.get("resultado", {}).get("resultados", [])
+    if not resultados_barrido:
+        raise ValueError(f"El archivo de barrido no contiene resultados: {ruta}")
+
+    horizonte_simulacion = datos.get("metadatos", {}).get("parametros", {}).get("horizonte_anios")
+    por_clave = {
+        (r["politica_primas"], float(r["capital_inicial"])): r
+        for r in resultados_barrido
+    }
+    filas = []
+    for punto in resultado_calibracion.puntos:
+        u = float(punto.capital)
+        var = por_clave.get(("variable", u))
+        fija = por_clave.get(("fija", u))
+        filas.append(dict(
+            capital=u,
+            recargo_teorico_de_vylder=punto.recargo_teorico,
+            recargo_aplicado=punto.recargo_aplicado,
+            probabilidad_ruina_ultima_de_vylder_aplicada=punto.probabilidad_ruina_ultima_aplicada,
+            horizonte_empirico_anios=horizonte_simulacion,
+            probabilidad_ruina_empirica_variable=var["probabilidad_ruina"] if var else None,
+            ic_wilson_inferior_variable=var["ic_inferior"] if var else None,
+            ic_wilson_superior_variable=var["ic_superior"] if var else None,
+            probabilidad_ruina_empirica_fija=fija["probabilidad_ruina"] if fija else None,
+            ic_wilson_inferior_fija=fija["ic_inferior"] if fija else None,
+            ic_wilson_superior_fija=fija["ic_superior"] if fija else None,
+        ))
+    return filas
+
+
+def calibrar_de_vylder(
+    c,
+    salida=None,
+    *,
+    objetivo_ruina=None,
+    capitales_calibracion=None,
+    rutas_escritura=(),
+    barrido_path=None,
+    configuracion=None,
+    tipo_ejecucion="piloto",
+):
+    """Calibra (A, B) mediante De Vylder, actualiza configuraciones indicadas y exporta auditoría."""
+    from seguros.dominio.calibracion import calibrar_de_vylder as calibrar_dominio
+    from seguros.infraestructura.configuracion import cargar_configuracion, guardar_configuracion
+
+    objetivo = c["umbral_ruina"] if objetivo_ruina is None else float(objetivo_ruina)
+    malla = c["capitales"] if capitales_calibracion is None else list(capitales_calibracion)
+    resultado = calibrar_dominio(
+        tasa_siniestros=c["tasa_siniestros"],
+        gamma_forma=c["gamma_forma"],
+        gamma_escala=c["gamma_escala"],
+        capitales=malla,
+        objetivo_ruina_ultima=objetivo,
+    )
+
+    rutas_actualizadas = []
+    for ruta in rutas_escritura:
+        destino = Path(ruta)
+        actual = cargar_configuracion(destino)
+        actualizado = dict(
+            actual,
+            coeficiente_a=resultado.coeficiente_a,
+            exponente_b=resultado.exponente_b,
+        )
+        guardar_configuracion(destino, actualizado)
+        rutas_actualizadas.append(str(destino.resolve()))
+
+    comparacion_horizontes = (
+        _comparar_con_barrido(resultado, barrido_path) if barrido_path is not None else None
+    )
+
+    if salida is not None:
+        salida = Path(salida)
+        config_efectiva = dict(
+            c,
+            coeficiente_a=resultado.coeficiente_a,
+            exponente_b=resultado.exponente_b,
+        )
+        datos = metadatos(config_efectiva, configuracion=configuracion, tipo_ejecucion=tipo_ejecucion)
+        datos["rutas_configuracion_actualizadas"] = rutas_actualizadas
+        datos["notas_metodologicas"] = [
+            "De Vylder aproxima la probabilidad de ruina ultima (horizonte infinito); no es equivalente a la probabilidad de ruina empirica a 5 anios.",
+            "La ley potencial A*u^B es un ajuste aproximado sobre los recargos teoricos rho_i y no garantiza exactamente el objetivo de ruina ultima en cada capital.",
+            "No se descartan puntos con recargo teorico superior a 1 durante el ajuste; en la politica variable el recargo aplicado se limita con min(A*U(j-1)^B, 1).",
+            f"Durante la simulacion de 5 anios la reserva U(j-1) varia respecto al capital inicial u; el limite de saturacion del 100 % se alcanza en U <= {resultado.capital_saturacion:.2f} USD.",
+        ]
+        if objetivo_ruina is None:
+            datos["notas_metodologicas"].append(
+                f"Se adopto umbral_ruina={objetivo:g} como objetivo de ruina ultima por defecto; ambos parametros representan horizontes distintos."
+            )
+        payload = dict(metadatos=datos, resultado=resultado)
+        if comparacion_horizontes is not None:
+            payload["comparacion_horizontes"] = comparacion_horizontes
+            guardar_csv(salida / "tablas/comparacion_de_vylder_vs_5_anios.csv", comparacion_horizontes)
+        guardar_json(salida / "tablas/calibracion_de_vylder.json", payload)
+        guardar_csv(salida / "tablas/calibracion_de_vylder.csv", list(resultado.puntos))
+
+    return resultado
