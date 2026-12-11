@@ -2,11 +2,7 @@ import json
 import math
 from pathlib import Path
 CLAVES = ('horizonte_anios', 'replicas', 'umbral_ruina', 'nivel_confianza', 'alfa', 'alfa_complementaria', 'muestra_validacion', 'clases_chi', 'semilla_base', 'multiplicador', 'modulo', 'tasa_siniestros', 'gamma_forma', 'gamma_escala', 'tasa_fija', 'coeficiente_a', 'exponente_b', 'capitales', 'continuar_posruina')
-def cargar_configuracion(ruta):
-    try:
-        datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"JSON invalido en {ruta}, linea {exc.lineno}: {exc.msg}") from exc
+def validar_configuracion(datos):
     if not isinstance(datos, dict): raise ValueError("Se esperaba un objeto JSON")
     for clave in CLAVES:
         if clave not in datos or datos[clave] is None: raise ValueError(f"Campo obligatorio: {clave}")
@@ -46,4 +42,21 @@ def cargar_configuracion(ruta):
     # Comprobar la reserva de bloques antes de iniciar una corrida costosa.
     presupuesto = datos.get("uniformes_por_replica", UNIFORMES_POR_REPLICA)
     PresupuestoSemillas(len(u), datos["replicas"], presupuesto)
+    return datos
+
+
+def cargar_configuracion(ruta):
+    try:
+        datos = json.loads(Path(ruta).read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"JSON invalido en {ruta}, linea {exc.lineno}: {exc.msg}") from exc
+    return validar_configuracion(datos)
+
+
+def guardar_configuracion(ruta, datos):
+    validar_configuracion(datos)
+    contenido = json.dumps(datos, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    destino = Path(ruta)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(contenido, encoding="utf-8")
     return datos
